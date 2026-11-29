@@ -1,0 +1,245 @@
+/**
+ * mayalight.css
+ * For Zarty by Koos
+ * Based on dark.css by Circlepuller for AwsumChan
+ */
+body {
+	background: #E1E1E1;
+	color: #666666;
+	font-family: sans-serif;
+	font-size: 12px;
+	background-image: url("img/lightmaya_background.png"); 
+	background-position: bottom right;
+	background-repeat: no-repeat;
+	background-attachment: fixed;
+	background-size: 175px;
+}
+span.quote {
+    color:#789922;
+}
+
+span.quote2 {
+    color: #f6750b;
+}
+
+.glow {
+    text-shadow:0px 0px 40px #00fe20, 0px 0px 2px #00fe20;
+}
+
+h1 {
+	font-size: 20pt;
+	text-align: center;
+	letter-spacing: 0px;
+}
+div.title, h1 {
+	color: #df1d1d;
+	font-family: Arial, Helvetica, sans-serif;
+}
+div.title p {
+	font-size: 10px;
+}
+a:link, a:visited, .intro a.email span.name {
+	color: #df1d1d;
+	text-decoration: none;
+	font-family: sans-serif;
+}
+a:link:hover, a:visited:hover {
+	color: #000000;
+	font-family: sans-serif;
+	text-decoration: none;
+
+}
+a.post_no {
+	color: #555555;
+	text-decoration: none;
+}
+a.post_no:hover {
+	color: #df1d1d !important;
+	text-decoration: underline overline;
+}
+div.post.reply {
+	background: #CCCCCC;
+	border: #AAAAAA 1px solid;
+        -webkit-border-radius: 10px;
+        -khtml-border-radius: 10px;
+        -moz-border-radius: 10px;
+        border-radius: 10px;
+
+}
+div.post.reply.highlighted {
+	background: #AAAAAA;
+	border: transparent 1px solid;
+}
+div.post.reply div.body a:link, div.post.reply div.body a:visited {
+	color: #df1d1d;
+}
+div.post.reply div.body a:link:hover, div.post.reply div.body a:visited:hover {
+	color: #df1d1d;
+}
+.intro span.subject {
+	font-size: 12px;
+	font-family: sans-serif;
+	color: #555555;
+	font-weight: 800;
+}
+.intro span.name {
+	color: #df1d1d;
+	font-weight: 800;
+}
+.intro a.capcode, p.intro a.nametag {
+	color: magenta;
+	margin-left: 0;
+}
+.intro a.email, p.intro a.email span.name, p.intro a.email:hover, p.intro a.email:hover span.name {
+	color: #DF1D8C;
+}
+input[type="text"], textarea, select {
+	background: #CCCCCC;
+	color: #333333;
+	border: #999999 1px solid;
+	padding-left: 5px;
+	padding-right: -5px;
+	font-family: sans-serif;
+	font-size: 10pt;
+}
+input[type="password"] {
+	background: #CCCCCC;
+	color: #333333;
+	border: #999999 1px solid;
+}
+form table tr th {
+	background: #CCCCCC;
+	color: #555555;
+	font-weight: 800;
+	text-align: left;
+	padding: 0;
+}
+div.banner {
+	background: #df1d1d;
+	color: #000;
+	text-align: center;
+	width: 250px;
+	padding: 4px;
+	padding-left: 12px;
+	padding-right: 12px;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 12px;
+}
+div.banner a {
+    color: #000;
+}
+div.banner a:hover {
+  color: #FFFFFF;
+  text-decoration: none;
+}
+input[type="submit"] {
+	background: #CCCCCC;
+	border: #777777 1px solid;
+	color: #333333;
+}
+input[type="submit"]:hover {
+	background: #AAAAAA;
+	border: #777777 1px solid;
+	color: #df1d1d;
+}
+input[type="text"]:focus {
+    border:#555 1px solid;
+}
+p.fileinfo a:hover {
+	text-decoration: underline;
+}
+span.trip {
+	color: #555555;
+}
+div.pages {
+	color: #555555;
+	background: #CCCCCC;
+	border: #999999 1px solid;
+	font-family: sans-serif;
+	font-size: 10pt;
+}
+div.pages a.selected {
+	color: #333333 ;
+}
+hr {
+	height: 1px;
+	border: #CCCCCC 1px solid;
+}
+div.boardlist {
+	color: #666666;
+    background-color: rgba(12%, 12%, 12%, 0.10);
+}
+
+div.ban {
+	background-color: transparent;
+	border: transparent 0px solid;
+}
+div.ban h2 {
+	background: transparent;
+	color: red;
+	font-size: 12px;
+}
+table.modlog tr th {
+	background: #CCCCCC;
+	color: #555555;
+}
+
+.desktop-style div.boardlist:not(.bottom) {
+  text-shadow: black 1px 1px 1px, black -1px -1px 1px, black -1px 1px 1px, black 1px -1px 1px;
+  background-color: #999999;
+}
+
+
+.desktop-style div.boardlist:not(.bottom):hover, .desktop-style div.boardlist:not(.bottom).cb-menu {
+  background-color: rgba(30%, 30%, 30%, 0.65);
+}
+
+div.report {
+	color: #999999;
+}
+.theme-catalog div.thread {
+	display: inline-block;
+	vertical-align: top;
+	text-align: center;
+	font-weight: normal;
+	margin-top: 2px;
+	margin-bottom: 2px;
+	padding: 2px;
+	height: 300px;
+	width: 205px;
+	overflow: hidden;
+	position: relative;
+	font-size: 11px;
+	max-height: 195px;
+	background: none;
+	border: none;
+}
+.theme-catalog div.thread:hover {
+	background: #E1E1E1;
+	border-color: #E1E1E1;
+}
+.mainBox {
+	background: transparent;
+	border: 1px solid #AF0A0F;
+	width: 100%;
+	margin-bottom: 5px;
+}
+.mainBox h2 {
+	background: #AF0A0F;
+	color: white;
+
+/* options.js */
+#options_div, #alert_div {
+	background: #CCCCCC;
+}
+.options_tab_icon {
+	color: #555555;
+}
+.options_tab_icon.active {
+	color: #000000;
+}
+
+#quick-reply table {
+	background: none repeat scroll 0% 0% #333 !important;
+}

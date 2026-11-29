@@ -1,0 +1,442 @@
+/* This theme was created by moth for 403chan.org */
+/* Recolored to match Frootiger Aerthough Theme v1.0 */
+
+body {
+    background: #A0D1FF;
+    background-image: url('img/soyjak-party-2005.jpg');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: bottom;
+    background-size: cover;
+    color: #000;
+    font-family: Frutiger, arial, helvetica, sans-serif;
+    font-size: 14px;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 5px;
+    padding-top: 0;
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+@media only screen and (max-width: 767px) {
+    body {
+        background-image: url('img/soyjak-party-2005-sm.jpg');
+    }
+}
+
+a {
+    color: #00BF3A;
+}
+
+a:hover {
+    color: red;
+}
+
+.linx{
+    font-size: 9pt;
+    color: #000;
+}
+
+.linx a{
+    color: #00BF3A;
+    text-decoration: none !important;
+    padding: 1px;
+}
+
+.linx a:hover{
+    color: red;
+}
+
+.adminbar{
+    font-size: 9pt;
+    color: #000;
+}
+
+.adminbar a{
+    color: #00BF3A;
+    text-decoration: none !important;
+    padding: 1px;
+}
+
+.adminbar a:hover{
+    color: red;
+}
+
+.logo{
+    font-family: Frutiger, Tahoma, sans-serif;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: -2px;
+    margin-top: 0px;
+    text-align: center;
+    clear: both;
+}
+
+h1 {
+    color: #0AFCF8;
+    -webkit-text-stroke-width: 1px;
+    -webkit-text-stroke-color: black;
+    background: linear-gradient(to bottom, #b3dced 0%,#29b8e5 50%,#bce0ee 100%);
+    width: fit-content;
+    margin: auto;
+}
+
+#rotating-banner{
+    border: 1px solid #73AD21;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #73AD21;
+    height: 0;
+}
+
+.postblock {
+    background: linear-gradient(to bottom, #b4e391 0%,#61c419 50%,#b4e391 100%);
+    color: #000;
+    font-size: 10pt;
+    border: 1px solid #73AD21;
+    font-weight: bold;
+}
+
+form table tr th{
+  background: linear-gradient(to bottom, #b4e391 0%,#61c419 50%,#b4e391 100%);
+}
+
+.reply div[id^="thumbfile"] img.thumb {
+  max-width: 125px !important;
+  max-height: 125px !important;
+  width: auto;
+  height: auto;
+}
+
+.reply div[id^="expand"] img,
+div[id^="file"] img {
+  width: auto !important;
+  height: auto !important;
+  object-fit: unset !important;
+}
+
+.filetitle {
+    font-weight: bold;
+    font-size: 1em;
+    color: #00BF3A;
+}
+
+label:not(:has(span.capcode)) span.name {
+    color: #00BF3A !important;
+}
+
+.postername{
+    color: #00BF3A;
+    font-weight: bold;
+}
+
+.postertrip{
+    color: #00BF3A;
+}
+
+.reply{
+    color: #000;
+    background: linear-gradient(to bottom, #b8e1fc 0%,#a9d2f3 10%,#90bae4 25%,#90bcea 37%,#90bff0 50%,#6ba8e5 51%,#a2daf5 83%,#bdf3fd 100%);
+    border-radius: 25px;
+    border: 2px solid #73AD21;
+    display: table;
+    padding: 20px;
+    font-family: Frutiger, arial, helvetica, sans-serif;
+    font-size: 14px;
+}
+
+div.post {
+    color: #000;
+    background: linear-gradient(to bottom, #b8e1fc 0%,#a9d2f3 10%,#90bae4 25%,#90bcea 37%,#90bff0 50%,#6ba8e5 51%,#a2daf5 83%,#bdf3fd 100%);
+    border-radius: 25px;
+    border: 2px solid #73AD21;
+    padding: 20px;
+    font-family: Frutiger, arial, helvetica, sans-serif;
+    font-size: 14px;
+}
+
+div.post.reply {
+    color: #000;
+    background: linear-gradient(to bottom, #b8e1fc 0%,#a9d2f3 10%,#90bae4 25%,#90bcea 37%,#90bff0 50%,#6ba8e5 51%,#a2daf5 83%,#bdf3fd 100%);
+    border-radius: 25px;
+    border: 2px solid #73AD21;
+    padding: 20px;
+    font-family: Frutiger, arial, helvetica, sans-serif;
+    font-size: 14px;
+}
+
+div.post.reply.highlighted {
+    background: linear-gradient(to bottom, #3b679e 0%,#2b88d9 50%,#207cca 51%,#7db9e8 100%);
+}
+
+.reflink a:hover{
+    color: red;
+}
+
+.reflink + a {
+  text-decoration: none;
+}
+
+.footer{
+    font-family: Frutiger, arial, helvetica, sans-serif;
+}
+
+.catalogpost{
+    margin: 10px;
+}
+
+#posts .catalogpost {
+  display: inline-block;
+  vertical-align: top;
+}
+
+#posts:has(.catalogpost) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.catalogpost b{
+    font-size: 11px;
+}
+
+.catalogpost b::before {
+  content: "R: ";
+  font-weight: normal;
+}
+.catalogpost img{
+  max-width: 150px;
+  max-height: 150px;
+  height: auto;
+  width: auto;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.25);
+}
+
+.rules{
+    font-size: 11px;
+}
+
+.doubledash {
+    position: relative;
+    color: transparent;
+}
+
+.unkfunc{
+    color: #789922;
+}
+
+.omittedposts{
+    color: #707070;
+}
+
+.replymode{
+    display: none;
+}
+
+#newreplies {
+  height: 1px;
+  background-color: red;
+  border: none;
+  margin: 0.2em 0;
+  overflow: hidden;
+  text-indent: -9999px;
+}
+
+td.doubledash {
+  font-size: 0;
+  position: relative;
+}
+
+td.doubledash::before {
+  content: ">>";
+  color: #e0bfb7;
+  font-size: 10pt;
+}
+
+span[style="color: red ;"]::after {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-image: url('https://web.archive.org/web/20250809221002im_/https://403chan.org/st/403admin.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  margin-left: 4px;
+}
+
+label a{
+    text-decoration: none;
+    cursor: default;
+}
+
+label span:not(.filetitle):not(.postertrip) {
+  font-weight: bold;
+}
+
+label:has(span[style*="color: red"]) .postername {
+    color: red !important;
+}
+
+label:has(span[style*="color: red"]) .postertrip {
+  color: red !important;
+}
+
+span.quote {
+    font-weight: bold;
+    color: green;
+}
+
+/* Board list & page navigation */
+.boardlist {
+    background-color: #83BDD5 !important;
+}
+
+div.pages.top {
+    background: #83BDD5;
+}
+
+div.pages {
+    background: #83BDD5;
+}
+
+div.subtitle {
+    background: linear-gradient(to bottom, #b3dced 0%,#29b8e5 50%,#bce0ee 100%);
+    width: 100px;
+    border-radius: 25px;
+    margin: auto;
+}
+
+/* Panels / boxes */
+div.dropzone-wrap {
+    background: linear-gradient(to bottom, #ebf1f6 0%,#abd3ee 50%,#89c3eb 51%,#d5ebfb 100%);
+}
+
+div#news {
+    background: linear-gradient(to bottom, #ebf1f6 0%,#abd3ee 50%,#89c3eb 51%,#d5ebfb 100%);
+    border-radius: 25px;
+}
+
+div.blotter {
+    background: linear-gradient(to bottom, #f6f8f9 0%,#e5ebee 50%,#d7dee3 51%,#f5f7f9 100%);
+    width: fit-content;
+    margin: auto;
+}
+
+div.mix {
+    background: linear-gradient(to bottom, rgba(184,225,252,0.75) 0%,rgba(169,210,243,0.75) 10%,rgba(144,186,228,0.75) 25%,rgba(144,188,234,0.75) 37%,rgba(144,191,240,0.75) 50%,rgba(107,168,229,0.75) 51%,rgba(162,218,245,0.75) 83%,rgba(189,243,253,0.75) 100%);
+}
+
+td#upload_selection {
+    background: linear-gradient(to bottom, #ebf1f6 0%,#abd3ee 50%,#89c3eb 51%,#d5ebfb 100%);
+}
+
+div#expand-all-images {
+    background: linear-gradient(to bottom, #f6f8f9 0%,#e5ebee 50%,#d7dee3 51%,#f5f7f9 100%);
+    width: fit-content;
+    margin-left: auto;
+}
+
+div.files {
+    background: linear-gradient(to bottom, #f6f8f9 0%,#e5ebee 50%,#d7dee3 51%,#f5f7f9 100%);
+}
+
+div#post-moderation-fields {
+    background: linear-gradient(to bottom, #f6f8f9 0%,#e5ebee 50%,#d7dee3 51%,#f5f7f9 100%);
+}
+
+span#thread-links {
+    background: linear-gradient(to bottom, #f6f8f9 0%,#e5ebee 50%,#d7dee3 51%,#f5f7f9 100%);
+}
+
+span#updater {
+    background: linear-gradient(to bottom, #f6f8f9 0%,#e5ebee 50%,#d7dee3 51%,#f5f7f9 100%);
+}
+
+div#thread_stats {
+    background: linear-gradient(to bottom, #f6f8f9 0%,#e5ebee 50%,#d7dee3 51%,#f5f7f9 100%);
+}
+
+fieldset {
+    background: linear-gradient(to bottom, #f6f8f9 0%,#e5ebee 50%,#d7dee3 51%,#f5f7f9 100%);
+}
+
+/* Replace Icons */
+
+.reflink:has(img[alt="Stickied"]) img[alt="Stickied"],
+.reflink:has(img[alt="Locked"]) img[alt="Locked"] {
+  display: none;
+}
+
+.reflink:has(img[alt="Stickied"]):not(:has(img[alt="Locked"]))::after {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  margin-left: 4px;
+  background-image: url("https://web.archive.org/web/20250809221002im_/https://files.catbox.moe/jp5sya.png");
+  background-position: center;
+}
+
+.reflink:has(img[alt="Locked"]):not(:has(img[alt="Stickied"]))::after {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  margin-left: 4px;
+  background-image: url("https://web.archive.org/web/20250809221002im_/https://files.catbox.moe/6omgbb.png");
+  background-position: center;
+}
+
+.reflink:has(img[alt="Stickied"]):has(img[alt="Locked"])::after {
+  content: "";
+  display: inline-block;
+  width: 35px;
+  height: 16px;
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+  margin-left: 4px;
+  background-image: url("https://web.archive.org/web/20250809221002im_/https://files.catbox.moe/jp5sya.png"), url("https://web.archive.org/web/20250809221002im_/https://files.catbox.moe/6omgbb.png");
+  background-position: left center, right center;
+}
+
+/* Pagelist */
+
+table[style*="inline-block"] {
+  font-size: 13px !important;
+  margin: 0;
+  float: left;
+  border-collapse: collapse;
+  background: #83BDD5;
+  border-top: none;
+  border-left: none;
+  border-right: 1px solid #73AD21;
+  border-bottom: 1px solid #73AD21;
+  color: #000;
+}
+
+table[style*="inline-block"] td {
+  padding: 3px 7px;
+  border: none;
+  background: #83BDD5;
+  color: #000;
+}
+
+table[style*="inline-block"] a {
+    text-decoration: none;
+    color: #00BF3A;
+}
+
+input[type="submit"][value="Catalog"] {
+  all: unset;
+  color: #00BF3A;
+  cursor: pointer;
+  padding: 3px;
+  font: inherit;
+}

@@ -1,0 +1,20 @@
+<!-- @@ manageEmojiPage -->
+	<fieldset>
+	<legend>Add an emoji (shared across all boards)</legend>
+	<form method="post" action="?emoji" enctype="multipart/form-data">
+	<input type="hidden" name="addemoji" value="1">
+	<table border="0">
+	<tr><td><label for="emojiname">Name</label></td><td><input type="text" name="name" id="emojiname" size="20" maxlength="30"> <small>Letters, numbers, underscores. Leave blank to use the file name.</small></td></tr>
+	<tr><td><label for="emojifile">Image</label></td><td><input type="file" name="file" id="emojifile"> <small>PNG, GIF, JPG or WebP, max {{maxkb}} KB.</small></td></tr>
+	<tr><td>&nbsp;</td><td><input type="submit" value="Add" class="managebutton"></td></tr>
+	</table>
+	</form>
+	</fieldset>
+	<br>
+	<fieldset>
+	<legend>Custom emoji</legend>
+	<table border="0" cellspacing="0" cellpadding="4" width="100%">
+	{{rows}}
+	</table>
+	</fieldset>
+	<br>

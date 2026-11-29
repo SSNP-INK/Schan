@@ -1,0 +1,156 @@
+<!-- @@ buildOptionsElement_options_modal -->
+<div id="schanOptions" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:100000;background:rgba(0,0,0,.45);">
+	<div class="reply post" style="position:absolute;top:24px;left:50%;transform:translateX(-50%);width:620px;max-width:96vw;height:400px;max-height:90vh;display:flex;margin:0;padding:0;border:1px solid;box-sizing:border-box;overflow:hidden;">
+		<div id="schanOptSide" style="width:100px;flex:none;border-right:1px solid;text-align:center;padding-top:6px;font-size:11px;">
+			<a href="#" data-optstab="general" style="display:block;padding:6px 0;text-decoration:none;color:var(--opt-accent,inherit);">
+				<svg viewBox="0 0 24 24" width="24" height="24" style="display:block;margin:0 auto 2px;"><path d="M12 3 1.5 12.5H5V21h5.5v-6h3v6H19v-8.5h3.5z" fill="currentColor"></path></svg>
+				%%GENERAL%%
+			</a>
+			<a href="#" data-optstab="css" style="display:block;padding:6px 0;text-decoration:none;color:inherit;">
+				<svg viewBox="0 0 24 24" width="24" height="24" style="display:block;margin:0 auto 2px;"><path d="M8 6 2 12l6 6M16 6l6 6-6 6M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+				%%USERCSS%%
+			</a>
+		</div>
+		<div style="flex:1;padding:10px 14px;position:relative;overflow:auto;">
+			<a href="#" id="schanOptionsClose" title="Close" style="position:absolute;right:10px;top:4px;font-size:22px;line-height:1;text-decoration:none;color:inherit;">&#10006;</a>
+			<div id="schanPanel_general">
+				<div style="text-align:center;font-weight:bold;color:var(--opt-accent,inherit);margin-bottom:10px;">%%GENERAL%%</div>
+				%%STYLEROW%%
+				<div style="margin:6px 0;">%%TIMEFORMAT%%: <select id="schanOptTime"><option value="local">%%TIME_LOCAL%%</option><option value="server">%%TIME_SERVER%%</option><option value="relative">%%TIME_RELATIVE%%</option></select></div>
+				<div style="margin:6px 0;"><label><input type="checkbox" id="schanOptHover"> %%HOVER%%</label></div>
+				<div style="margin:6px 0;"><label><input type="checkbox" id="schan5chMode"> %%FIVECH%%</label></div>
+			</div>
+			<div id="schanPanel_css" style="display:none;">
+				<div style="text-align:center;font-weight:bold;color:var(--opt-accent,inherit);margin-bottom:10px;">%%USERCSS%%</div>
+				<div style="font-size:smaller;margin-bottom:6px;">%%CSSNOTE%%</div>
+				<textarea id="schanUserCssText" spellcheck="false" style="width:100%;height:230px;box-sizing:border-box;font-family:monospace;font-size:12px;"></textarea>
+				<div style="margin-top:6px;"><input type="button" id="schanUserCssSave" value="%%SAVE%%"> <span id="schanUserCssStatus" style="font-size:smaller;"></span></div>
+			</div>
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+(function(){
+	var link = document.getElementById('schanOptionsLink'), box = document.getElementById('schanOptions');
+	if (!link || !box) { return; }
+	var hover = document.getElementById('schanOptHover');
+	var fivech = document.getElementById('schan5chMode');
+	var timeSel = document.getElementById('schanOptTime');
+	var side = document.getElementById('schanOptSide');
+	var cssText = document.getElementById('schanUserCssText');
+	var cssStatus = document.getElementById('schanUserCssStatus');
+
+	function syncStyle(){
+		var sel = document.getElementById('switchStylesheet');
+		if (!sel) { return; }
+		// the picker shows the style that is really on the page
+		var main = document.getElementById('mainStylesheet');
+		var name = main ? (main.getAttribute('data-style') || '') : '';
+		for (var j = 0; j < sel.options.length; j++) {
+			if (sel.options[j].value === name) { sel.value = name; return; }
+		}
+	}
+	function sync5ch(){
+		var on = false;
+		try { on = localStorage.getItem('schan_5ch') === '1'; } catch (e) {}
+		fivech.checked = on;
+	}
+	function syncHover(){
+		var on = !(window.schanDefaults && window.schanDefaults.hover === false);
+		try { var v = localStorage.getItem('schan_hover'); if (v !== null) { on = v !== '0'; } } catch (e) {}
+		hover.checked = on;
+	}
+	function syncTime(){
+		var v = 'local';
+		try { v = localStorage.getItem('schan_timefmt') || 'local'; } catch (e) {}
+		timeSel.value = (v === 'server' || v === 'relative') ? v : 'local';
+	}
+	function syncAccent(){
+		try {
+			var p = document.createElement('span');
+			p.className = 'filetitle';
+			p.style.display = 'none';
+			document.body.appendChild(p);
+			var c = window.getComputedStyle(p).color;
+			document.body.removeChild(p);
+			if (c) { box.style.setProperty('--opt-accent', c); }
+		} catch (e) {}
+	}
+	function showTab(name){
+		var tabs = box.querySelectorAll('[data-optstab]');
+		for (var i = 0; i < tabs.length; i++) {
+			var n = tabs[i].getAttribute('data-optstab');
+			var active = (n === name);
+			tabs[i].style.color = active ? 'var(--opt-accent, inherit)' : 'inherit';
+			var panel = document.getElementById('schanPanel_' + n);
+			if (panel) { panel.style.display = active ? 'block' : 'none'; }
+		}
+		if (name === 'css') {
+			var css = '';
+			try { css = localStorage.getItem('schan_usercss') || ''; } catch (e) {}
+			cssText.value = css;
+			cssStatus.textContent = '';
+		}
+	}
+	function open(e){
+		if (e) { e.preventDefault(); }
+		syncStyle();
+		syncHover();
+		sync5ch();
+		syncTime();
+		syncAccent();
+		showTab('general');
+		box.style.display = 'block';
+	}
+	function close(e){
+		if (e) { e.preventDefault(); }
+		box.style.display = 'none';
+	}
+	link.addEventListener('click', open);
+	document.getElementById('schanOptionsClose').addEventListener('click', close);
+	box.addEventListener('click', function(e){ if (e.target === box) { close(); } });
+	document.addEventListener('keydown', function(e){ if (e.key === 'Escape' || e.keyCode === 27) { close(); } });
+	var tabLinks = box.querySelectorAll('[data-optstab]');
+	for (var t = 0; t < tabLinks.length; t++) {
+		tabLinks[t].addEventListener('click', function(e){
+			e.preventDefault();
+			showTab(this.getAttribute('data-optstab'));
+		});
+	}
+	var styleSel = document.getElementById('switchStylesheet');
+	if (styleSel) {
+		// schanSetStyle (header) does nothing when the style is already on, so firing for both input and change is harmless
+		var applyStyle = function(){
+			if (styleSel.value === '') { return; }
+			if (window.schanSetStyle) { window.schanSetStyle(styleSel.value, true); }
+		};
+		styleSel.addEventListener('input', applyStyle);
+		styleSel.addEventListener('change', applyStyle);
+		document.addEventListener('schanstylechange', function(){ syncAccent(); syncStyle(); });
+	}
+	fivech.addEventListener('change', function(){
+		try { localStorage.setItem('schan_5ch', fivech.checked ? '1' : '0'); } catch (e) {}
+		if (window.schan5chRender) { window.schan5chRender(); }
+	});
+	timeSel.addEventListener('change', function(){
+		try { localStorage.setItem('schan_timefmt', timeSel.value); } catch (e) {}
+		if (window.schanApi) { window.schanApi.renderTimes(); }
+	});
+	hover.addEventListener('change', function(){
+		try { localStorage.setItem('schan_hover', hover.checked ? '1' : '0'); } catch (e) {}
+	});
+	document.getElementById('schanUserCssSave').addEventListener('click', function(){
+		try {
+			if (cssText.value.replace(/\s+/g, '') === '') {
+				localStorage.removeItem('schan_usercss');
+			} else {
+				localStorage.setItem('schan_usercss', cssText.value);
+			}
+			if (window.schanApplyUserCSS) { window.schanApplyUserCSS(); }
+			cssStatus.textContent = 'Saved.';
+		} catch (e) {
+			cssStatus.textContent = 'Could not save (browser storage unavailable).';
+		}
+	});
+})();
+</script>

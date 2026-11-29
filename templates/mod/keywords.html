@@ -1,0 +1,13 @@
+<!-- @@ manageEditKeyword -->
+	</select></td></tr>
+	<tr><td>&nbsp;</td><td><input type="submit" value="{{txt_submit}}" class="managebutton"></td></tr>
+	</table>
+	</fieldset>
+	</form><br>
+<!-- @@ manageEditKeyword_return -->
+	<form id="schan" name="schan" method="post" action="?keywords={{id}}">
+	<fieldset>
+	<legend>{{txt_keywords}}</legend>
+	<table border="0">
+	<tr><td><label for="keyword">{{txt_keyword}}</label></td><td><input type="text" name="text" id="text" value="{{v_text}}"> <label for="regexp">&nbsp; <input type="checkbox" name="regexp" value="1" {{v_regexp_checked}}> Regular expression</label></td></tr>
+	<tr><td><label for="action">{{txt_action}}</label></td><td><select name="action">

@@ -1,0 +1,16 @@
+<!-- @@ dashboard_account -->
+<li>{{txt_logged_in}} <b>{{username}}</b></li><li><a href="?{{bq}}&changepassword">{{txt_change_password}}</a></li><li><a href="?logout">{{txt_log_out}}</a></li>
+<!-- @@ dashboard_board -->
+<li><a href="{{url}}">/{{slug}}/</a>{{title}}{{locked}} <small>[{{links}}]</small></li>
+<!-- @@ dashboard_empty -->
+<li><i>{{text}}</i></li>
+<!-- @@ dashboard_link -->
+<a href="{{href}}">{{text}}</a>
+<!-- @@ dashboard_newboard -->
+<br><li><a href="{{url}}"><b>{{text}}</b></a></li>
+<!-- @@ dashboard_option -->
+<option value="{{value}}"{{selected}}>/{{slug}}/</option>
+<!-- @@ dashboard_search -->
+<li><form action="search.php" method="get" style="display:inline;">{{txt_phrase}}: <input type="text" name="search" size="60" maxlength="200"> <select name="board">{{options}}</select> <input type="submit" value="{{txt_search}}" class="managebutton"></form></li>
+<!-- @@ dashboard_section -->
+<fieldset><legend>{{legend}}</legend><ul>{{items}}</ul></fieldset><br>

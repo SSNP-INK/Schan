@@ -1,0 +1,39 @@
+<!-- @@ ___body -->
+<form id="schan" name="schan" method="post" action="?board={{board_qs}}&amp;report={{post_id}}&amp;verify">
+<fieldset>
+<legend align="center">{{txt_report}}</legend>
+<div class="login">
+{{captcha}}
+<input type="submit" value="{{txt_submit}}" class="managebutton">
+</div>
+</fieldset>
+</form>
+<!-- @@ report_captcha_hcaptcha -->
+
+<br>
+<div style="min-height: 82px;">
+	<div class="h-captcha" data-sitekey="{{site}}"></div>
+</div><br><br>
+<!-- @@ report_captcha_image -->
+
+<br>
+<input type="text" name="captcha" id="captcha" size="6" accesskey="c" autocomplete="off">&nbsp;&nbsp;{{txt_enter}}<br>
+<img id="captchaimage" src="inc/captcha.php" width="175" height="55" alt="CAPTCHA" onclick="javascript:reloadCAPTCHA()" style="margin-top: 5px;cursor: pointer;"><br><br>
+<!-- @@ report_captcha_recaptcha -->
+
+<br>
+<div style="min-height: 80px;">
+	<div class="g-recaptcha" data-sitekey="{{site}}"></div>
+	<noscript>
+		<div>
+			<div style="width: 302px; height: 422px; position: relative;">
+				<div style="width: 302px; height: 422px; position: absolute;">
+					<iframe src="https://www.google.com/recaptcha/api/fallback?k={{site}}" frameborder="0" scrolling="no" style="width: 302px; height:422px; border-style: none;"></iframe>
+				</div>
+			</div>
+			<div style="width: 300px; height: 60px; border-style: none;bottom: 12px; left: 25px; margin: 0px; padding: 0px; right: 25px;background: #f9f9f9; border: 1px solid #c1c1c1; border-radius: 3px;">
+				<textarea id="g-recaptcha-response" name="g-recaptcha-response" class="g-recaptcha-response" style="width: 250px; height: 40px; border: 1px solid #c1c1c1; margin: 10px 25px; padding: 0px; resize: none;"></textarea>
+			</div>
+		</div>
+	</noscript>
+</div><br><br>

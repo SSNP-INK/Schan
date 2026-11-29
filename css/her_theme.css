@@ -1,0 +1,105 @@
+div.post.reply {
+  color: #000;
+  background: linear-gradient(to bottom, #E24F76 0%,#E24F76 14.29%,#E24F76 28.58%,#DF3B66 42.87%,#DA2A57 57.16%,#D01D44 71.45%,#C61C38 85.74%,#C11C34 100%);border-radius: 15px;;border-radius: 15px;
+  border: 2.5px solid #911316;
+  padding: 7px;
+  color: #F0A7D7;
+  font-family: sans-serif;
+  font-size: 12.5px
+}
+
+header div.subtitle,
+h1 {
+	color: #000000;
+	text-align: center;
+}
+
+div.banner {
+    background-color: #C11C34;
+    font-size: 12pt;
+    font-weight: bold;
+    text-align: center;
+    margin: 1em 0;
+}
+
+div.post.reply.highlighted {
+     background: linear-gradient(to top, #FF7FA7 25%,#FF6390 50%,#FF517C 75%,#F04D63 100%);
+}
+
+span.omitted {
+    display: block;
+    margin-top: 1em;
+    color: #000000 !important;
+}
+
+div.post {
+  color: #000;
+  background: linear-gradient(to bottom, #E24F76 0%,#E24F76 14.29%,#E24F76 28.58%,#DF3B66 42.87%,#DA2A57 57.16%,#D01D44 71.45%,#C61C38 85.74%,#C11C34 100%);border-radius: 15px;
+  border-radius: 15px;
+  border: 2px solid #911316;
+  padding: 10px;
+  color: #F0A7D7;
+  box-shadow: 0 0 15px #E5198A;
+  font-family: sans-serif;
+  font-size: 14px
+}
+
+body {
+    background: url("img/her.png") no-repeat center fixed;
+background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    font-family: Sans-serif;
+    font-size: 14px;
+    margin: 0;
+    color: #F0A7D7;
+    margin: 0 4px;
+    padding-left: 4px;
+    padding-right: 4px;
+.bl {
+	text-decoration: none;
+	color: #FF0065;
+}
+
+.box.middle {
+	background: #FF0065;
+	color: #FFFFFF;
+	border: 1px solid #FF0065;
+	width: inherit;
+}
+
+.box.middle h2 {
+	background: #FF0065;
+	color: #000000;
+}
+
+}
+
+form table tr th{
+  background: linear-gradient(to bottom, #DF416B 0%,#D72351 50%,#AD1925 100%);
+
+}
+a {
+  color: #000000!important;
+}
+
+label:not(:has(span.capcode)) span.name {
+color:#000000 !important;
+ 
+}
+
+.intro span.subject {
+	color: #000000;
+}
+
+form table tr th{
+  background: linear-gradient(to bottom, #DF416B 0%,#D72351 50%,#AD1925 100%);
+}
+
+td#upload_selection {
+background: linear-gradient(to bottom, #E14D75 0%,#DC315E 50%,#D41F4A 51%,#BE1B31 100%);
+}
+
+textarea, input {background-color: #C11C34 ; color: #F0A7D7;}
+.quote, 
+{

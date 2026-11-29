@@ -1,0 +1,76 @@
+<!-- @@ boardlocked -->
+<div class="boardlocked" style="text-align:center;font-weight:bold;padding:6px;">{{text}}</div><hr>
+<!-- @@ buildPage -->
+		</div>
+		<hr width="90%">
+		{{postingmode}}
+		{{postform}}
+		{{globalmessage}}
+		{{js}}
+		{{main_html}}
+		<br>
+<!-- @@ buildPage_body -->
+	<body>
+		{{switcher}}
+		{{options_modal}}
+		<div class="logo">
+<!-- @@ buildPage_main_html -->
+		{{searchbar}}
+		<form id="delform" action="{{del_action}}" method="post">
+		<input type="hidden" name="board" value="{{render_board}}">
+		<div id="posts">
+		{{htmlposts}}
+		</div>
+		{{userdelete_html}}
+		</form>
+		{{pagenavigator}}
+<!-- @@ buildPage_pagenavigator -->
+<div class="pagenav">{{pagelinks}}</div>
+<!-- @@ buildPage_userdelete_html -->
+		<hr>
+		<table class="userdelete">
+			<tbody>
+				<tr>
+					<td>
+						{{txt_delete_post}} <input type="password" name="password" id="deletepostpassword" size="8" placeholder="{{txt_password}}">&nbsp;<input name="deletepost" value="{{txt_delete}}" type="submit">
+					</td>
+				</tr>
+			</tbody>
+		</table>
+<!-- @@ buildPage_opmod_html -->
+		<table class="userdelete opmod">
+			<tbody>
+				<tr>
+					<td>
+						{{txt_title}} <input type="password" name="oppassword" id="opmodpassword" size="8" placeholder="{{txt_password}}">&nbsp;<button type="submit" name="opmod_action" value="delete">{{txt_delete}}</button> <button type="submit" name="opmod_action" value="ban">{{txt_ban}}</button> <button type="submit" name="opmod_action" value="deleteban">{{txt_deleteban}}</button>
+						<script>(function(){try{var m=document.cookie.match(/(?:^|; )schan_password=([^;]*)/),i=document.getElementById('opmodpassword');if(m&&i){i.value=decodeURIComponent(m[1]);}}catch(e){}})();</script>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+<!-- @@ nav_link -->
+[<a href="{{href}}" style="text-decoration: underline;">{{text}}</a>]
+<!-- @@ nav_moderating -->
+ <b>[{{text}}]</b>
+<!-- @@ pagelink_button -->
+<form class="pagelink-form" action="{{href}}.html" method="get"><input type="submit" value="{{text}}"></form> 
+<!-- @@ pagelink_gap -->
+[...] 
+<!-- @@ pagelink_catalog -->
+<span class="pagelink-sep">|</span> <a href="catalog.html">{{text}}</a>
+<!-- @@ pagelink_cell -->
+<span class="pagelink-cell">{{content}}</span>
+<!-- @@ pagelink_current -->
+[<strong>{{n}}</strong>] 
+<!-- @@ pagelink_page -->
+[<a href="{{href}}.html">{{n}}</a>] 
+<!-- @@ postingmode_catalog -->
+<a class="btnlink" href="index.html">{{txt_return}}</a><div class="replymode">{{txt_label}}</div> 
+<!-- @@ postingmode_reply -->
+<a class="btnlink" href="{{href}}">{{txt_return}}</a><div class="replymode">{{txt_label}}</div> 
+<!-- @@ searchbar -->
+<div class="searchbar" style="margin:4px 0 8px 4px;"><form action="{{prefix}}search.php" method="get" style="display:inline;"><input type="hidden" name="board" value="{{board}}"><input type="text" name="search" size="22" maxlength="200" placeholder="/{{board}}/ {{txt_search}}"> <input type="submit" value="{{txt_submit}}"></form></div>
+<!-- @@ staticpage -->
+{{css}}<div class="staticpage">{{posts}}</div>
+<!-- @@ staticpage_css -->
+<style>{{css}}</style>

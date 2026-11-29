@@ -1,0 +1,15 @@
+<!-- @@ manageBoardForm -->
+	<form id="schan" name="schan" method="post" action="{{action}}">
+	<input type="hidden" name="board_action" value="{{board_action}}">
+	<input type="hidden" name="board_id" value="{{b_id}}">
+	<fieldset>
+	<legend>{{txt_header}}</legend>
+	<table border="0">
+	<tr><td><label for="slug">{{txt_slug}}</label></td><td>{{slug_input}}</td></tr>
+	<tr><td><label for="board_title">{{txt_title}}</label></td><td><input type="text" name="board_title" id="board_title" size="40" maxlength="75" value="{{b_title}}"></td></tr>
+	<tr><td><label for="board_desc">{{txt_desc}}</label></td><td><input type="text" name="board_desc" id="board_desc" size="60" maxlength="255" value="{{b_desc}}"></td></tr>
+	<tr><td><label for="board_logo">{{txt_logo}}</label></td><td><input type="text" name="board_logo" id="board_logo" size="60" value="{{b_logo}}"></td></tr>
+	<tr><td>&nbsp;</td><td><input type="submit" value="{{txt_submit}}" class="managebutton"></td></tr>
+	</table>
+	</fieldset>
+	</form><br>

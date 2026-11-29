@@ -1,0 +1,153 @@
+/**
+ * tomo.css - light red / yellow / white skin, uses the local "Saitamaar" font
+ * Standalone: loads on top of global.css only (layout, spacing and post form structure live there),
+ * needs no other theme and no image. Colours and the font only.
+ */
+
+/* Saitamaar from the local path (relative to this css file) */
+@font-face {
+	font-family: 'Saitamaar';
+	src: url('fonts/saitamaar.ttf') format('truetype');
+	font-weight: normal;
+	font-style: normal;
+	font-display: block;
+}
+
+body, input, textarea, select, button, code, pre, kbd, samp {
+	font-family: 'Saitamaar', 'MS PGothic', 'Hiragino Kaku Gothic Pro', 'Yu Gothic', sans-serif;
+}
+
+body {
+	background-color: #FFFDF2;
+	background-image: linear-gradient(to bottom, #FFE9A8, rgba(255, 253, 242, 0) 300px);
+	background-repeat: no-repeat;
+	background-position: top center;
+	color: #000;
+}
+
+a:link, a:visited {
+	text-decoration: none;
+	color: #C0392B;
+}
+
+a:link:hover, a:visited:hover {
+	color: #A67C00;
+}
+
+a.post_no {
+	color: #7A1F1F;
+}
+
+h2, div.title, h1 {
+	color: #B22222;
+}
+
+header .boarddesc {
+	color: #A67C52;
+}
+
+hr {
+	border-color: #F3D9B1;
+}
+
+/* board list */
+div.boardlist {
+	color: #C0392B;
+	background-color: rgba(255, 214, 150, 0.25);
+	box-shadow: 0 1px 2px rgba(166, 124, 0, 0.15);
+}
+
+.desktop-style div.boardlist:nth-child(1) {
+	text-shadow: #FFFDF2 0 0 2px;
+}
+
+.desktop-style div.boardlist:nth-child(1):hover,
+.desktop-style div.boardlist:nth-child(1).cb-menu {
+	background-color: rgba(255, 226, 140, 0.55);
+}
+
+div.banner {
+	background-color: #E85A4F;
+}
+
+/* posts */
+.intro a.email span.name {
+	color: #D9534F;
+}
+
+.intro a.email:hover span.name {
+	color: #A67C00;
+}
+
+.intro span.subject {
+	color: #C0392B;
+	font-weight: 800;
+}
+
+.intro span.name {
+	color: #B07800;
+	font-weight: 800;
+}
+
+div.post.op hr {
+	border-color: #F3D9B1;
+}
+
+div.post.reply {
+	background: #FFE4DF;
+	border-color: #F5B7AE;
+}
+
+div.post.reply.highlighted {
+	background: #FFF3B0;
+}
+
+/* post form: label cells (th, and the overboard Board cell) and controls */
+form table tr th,
+form table tr td.postblock {
+	background: #F5B7AE;
+	color: #000;
+	border: none;
+	outline: none;
+	box-shadow: none;
+}
+
+form table tr td {
+	border: none;
+	outline: none;
+	box-shadow: none;
+}
+
+table.postform input[type="submit"],
+table.postform input[type="button"],
+table.postform button,
+.threadoptbtn {
+	background: #FFE4DF;
+	color: #C0392B;
+	border: 1px solid #F5B7AE;
+}
+
+table.postform input[type="submit"]:hover,
+table.postform input[type="button"]:hover,
+table.postform button:hover,
+.threadoptbtn:hover {
+	background: #FFF3B0;
+	color: #A67C00;
+}
+
+/* bans, page list */
+div.ban {
+	border: 1px solid #E57373;
+}
+
+div.ban h2 {
+	background: #FFE4DF;
+	color: #C0392B;
+}
+
+div.pages {
+	color: #A67C52;
+	background: #FFE4DF;
+	border-right: 1px solid #F5B7AE;
+	border-bottom: 1px solid #F5B7AE;
+}

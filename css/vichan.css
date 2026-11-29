@@ -1,0 +1,592 @@
+/* ============================================================
+   vichan base layout
+   Stock vichan stylesheets (yotsuba.css, tomorrow.css, ...) only carry colours and expect vichan's
+   own style.css for layout. This is that layout, written for Schan's vichan-style post markup:
+
+     div.op.post / div.post.reply
+       p.intro  (span.subject, label > span.name / span.trip, span.reflink > a.post_no)
+       div.files > div.file  (span.fileinfo, img.post-image)
+       div.body
+
+   Everything is inside :where() (zero specificity): a vichan colour file always wins over it, and so do
+   Schan's own themes (yotsuba_b, photon ...). Loaded after global.css, before the theme.
+   ============================================================ */
+
+:where(div.post) {
+	box-sizing: border-box;
+}
+
+/* ---- OP ---- */
+:where(div.post.op) {
+	display: block;
+	clear: both;
+	margin: 0 0 4px 0;
+	padding: 0;
+	overflow: hidden;
+}
+
+/* ---- replies ---- */
+:where(div.post.reply) {
+	display: table;
+	clear: left;
+	float: none;
+	margin: 0.2em 4px;
+	padding: 0.4em;
+	max-width: 94%;
+	overflow: hidden;
+	background-color: #f0e0d6;
+	border: 1px solid #d9bfb7;
+	border-left: none;
+	border-top: none;
+}
+
+:where(div.post.reply.highlighted) {
+	background: #f0c0b0;
+}
+
+/* ---- intro line ---- */
+:where(div.post p.intro) {
+	margin: 0.3em 0;
+	padding: 0;
+	display: block;
+}
+
+:where(div.post p.intro label) {
+	display: inline;
+	cursor: default;
+}
+
+:where(div.post p.intro input[type="checkbox"]) {
+	margin: 0 3px 0 0;
+	vertical-align: middle;
+}
+
+:where(div.post p.intro span.subject) {
+	font-weight: bold;
+}
+
+:where(div.post p.intro span.name) {
+	font-weight: bold;
+}
+
+:where(div.post p.intro span.trip) {
+	font-weight: normal;
+}
+
+:where(div.post p.intro a.post_no) {
+	text-decoration: none;
+	margin: 0;
+	padding: 0;
+}
+
+:where(div.post p.intro .backlinks) {
+	margin-left: 4px;
+}
+
+/* ---- files ---- */
+:where(div.post div.files) {
+	display: block;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+}
+
+:where(div.post div.files div.file) {
+	display: inline-block;
+	float: left;
+	margin: 0 20px 4px 4px;
+	vertical-align: top;
+	max-width: 100%;
+}
+
+:where(div.post span.fileinfo) {
+	display: block;
+	font-size: 10px;
+	margin: 0 0 2px 0;
+}
+
+:where(div.post img.post-image) {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border: none;
+	margin: 0;
+	padding: 0;
+}
+
+:where(div.post div.files div.file img.thumb) {
+	margin: 0;
+}
+
+/* ---- body ---- */
+:where(div.post div.body) {
+	display: block;
+	margin: 0.8em 1.2em 0.3em 1.2em;
+	padding: 0;
+	overflow: auto;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+}
+
+:where(div.post.reply div.body) {
+	margin: 0.5em 0.3em 0.2em 0.3em;
+}
+
+:where(div.post div.body a) {
+	text-decoration: underline;
+}
+
+:where(div.post div.body a.post_no) {
+	text-decoration: none;
+}
+
+/* post bodies start below the floated thumbnail, like vichan */
+:where(div.post.op::after, div.post.reply::after) {
+	content: "";
+	display: block;
+	clear: both;
+}
+
+/* ---- post form (vichan uses th for the labels) ---- */
+:where(form table th.postblock, form table tr th) {
+	text-align: left;
+	padding: 0 5px;
+	vertical-align: middle;
+	white-space: nowrap;
+}
+
+/* ---- ban / pages blocks used by stock vichan colour files ---- */
+:where(div.ban) {
+	max-width: 700px;
+	margin: 20px auto;
+	padding: 0 0 8px 0;
+	border: 1px solid;
+}
+
+:where(div.ban h2) {
+	margin: 0 0 6px 0;
+	padding: 4px;
+	font-size: 12pt;
+	text-align: center;
+}
+
+:where(div.ban p) {
+	margin: 4px 10px;
+}
+
+:where(div.pages) {
+	display: inline-block;
+	padding: 4px 8px;
+	border: 1px solid;
+	border-left: none;
+	border-top: none;
+}
+
+:where(div.pages a.selected) {
+	font-weight: bold;
+	text-decoration: none;
+}
+
+/* ---- narrow screens ---- */
+@media (max-width: 480px) {
+	:where(div.post.reply) {
+		max-width: 100%;
+		margin-left: 0;
+		margin-right: 0;
+	}
+
+	:where(div.post div.files div.file) {
+		float: none;
+		display: block;
+		margin-right: 0;
+	}
+
+	:where(div.post div.body) {
+		margin-left: 6px;
+		margin-right: 6px;
+	}
+}
+
+/* ============================================================
+   More of stock vichan's style.css, in the same zero-specificity form: colour files and Schan's
+   own themes still override every rule below.
+   ============================================================ */
+
+/* ---- page ---- */
+:where(body) {
+	font-family: arial, helvetica, sans-serif;
+	font-size: 10pt;
+	margin: 0;
+	padding: 0 8px;
+	line-height: 1.25;
+}
+
+:where(a, a:visited) {
+	text-decoration: none;
+}
+
+:where(a:hover) {
+	text-decoration: underline;
+}
+
+:where(hr) {
+	clear: both;
+	height: 0;
+	border: none;
+	border-top: 1px solid #b7c5d9;
+	margin: 8px 0;
+}
+
+/* ---- board list bar (top left / top right, like vichan's .boardlist) ---- */
+:where(.boardbar.boardlist, div.boardlist) {
+	font-size: 9pt;
+	line-height: 1.4;
+	padding: 3px 5px;
+	margin: 0;
+	top: 0;
+	left: 0;
+	z-index: 100;
+}
+
+:where(.boardbar.boardlist.boardbar-right) {
+	left: auto;
+}
+
+:where(.boardlist a) {
+	text-decoration: none;
+}
+
+:where(.boardlist a:hover) {
+	text-decoration: underline;
+}
+
+/* ---- banner + board title ---- */
+:where(div.logo) {
+	clear: both;
+	text-align: center;
+	margin: 28px 0 0 0;
+	padding: 0;
+}
+
+/* vichan header: <header><h1>/b/ - Title</h1><div class="subtitle">…</div></header> */
+:where(header) {
+	display: block;
+	margin: 4px 0 8px 0;
+	text-align: center;
+}
+
+:where(header h1) {
+	font-size: 20pt;
+	font-weight: bold;
+	letter-spacing: -2px;
+	margin: 4px 0 0 0;
+	padding: 0;
+	text-align: center;
+}
+
+:where(header div.subtitle) {
+	font-size: 8pt;
+	margin: 2px 0 0 0;
+	text-align: center;
+}
+
+:where(div.boardbanner img) {
+	border: 1px solid #000;
+}
+
+:where(.replymode) {
+	text-align: center;
+	font-weight: bold;
+	font-size: 12pt;
+	margin: 6px 0;
+	padding: 2px 0;
+}
+
+:where(a.btnlink) {
+	text-decoration: none;
+}
+
+:where(a.btnlink:hover) {
+	text-decoration: underline;
+}
+
+/* ---- post form: vichan's centred table, bold label cells ---- */
+:where(.postarea) {
+	text-align: center;
+	margin: 0 auto;
+}
+
+:where(table.postform) {
+	display: table;
+	margin: 0 auto;
+	border-spacing: 1px;
+	border-collapse: separate;
+	text-align: left;
+}
+
+:where(table.postform th.postblock, table.postform th) {
+	padding: 3px 6px;
+	font-weight: bold;
+	text-align: left;
+	vertical-align: middle;
+	white-space: nowrap;
+	background: #98e;
+	color: #000;
+}
+
+:where(table.postform td) {
+	padding: 1px 2px;
+	vertical-align: middle;
+}
+
+:where(table.postform input[type="text"], table.postform input[type="password"], table.postform select) {
+	font-size: 10pt;
+	padding: 1px 2px;
+	box-sizing: border-box;
+}
+
+:where(table.postform textarea) {
+	font-size: 10pt;
+	width: 100%;
+	min-width: 280px;
+	box-sizing: border-box;
+	resize: vertical;
+}
+
+:where(table.postform input[type="submit"]) {
+	width: auto;
+	margin-left: 2px;
+}
+
+/* ---- thread + posts ---- */
+:where(div.thread) {
+	clear: both;
+}
+
+:where(div.post.reply div.body, div.post.reply .message) {
+	margin: 0.4em 0.3em 0.2em 0.3em;
+}
+
+:where(div.post p.intro span.name) {
+	color: #117743;
+}
+
+:where(div.post p.intro span.subject) {
+	color: #0f0c5d;
+}
+
+:where(div.post p.intro a.post_no, div.post p.intro a.post_no:visited) {
+	color: inherit;
+}
+
+:where(div.post p.intro a.post_no + a.post_no) {
+	margin-left: 0;
+}
+
+:where(div.post span.fileinfo, .filesize) {
+	font-size: 10px;
+}
+
+:where(div.post span.fileinfo a, .filesize a) {
+	text-decoration: underline;
+}
+
+:where(.omittedposts) {
+	display: block;
+	margin: 4px 0 2px 0;
+	font-size: 9pt;
+	color: #707070;
+}
+
+:where(.threadtoggle) {
+	font-size: 9pt;
+}
+
+:where(.threadtoggle a) {
+	text-decoration: none;
+}
+
+:where(.reflink a) {
+	text-decoration: none;
+}
+
+:where(.reflink .quotebtn, .backlinks a) {
+	font-size: 9pt;
+}
+
+:where(span.quote, .greentext) {
+	color: #789922;
+}
+
+:where(.orangetext) {
+	color: #e08000;
+}
+
+:where(.bluetext) {
+	color: #0088cc;
+}
+
+/* ---- expanded media sits on its own line under the file info, like vichan ---- */
+:where(div.post .extramedia) {
+	clear: both;
+	display: block;
+}
+
+:where(div.post .extrafile .thumb, div.post .extrafile img.post-image) {
+	float: none;
+	margin: 2px 0 0 0;
+}
+
+:where(div.post div.file div[id^="file"].thumb) {
+	float: none;
+	margin: 2px 0 0 0;
+}
+
+:where(div.post video) {
+	max-width: 100%;
+	height: auto;
+}
+
+/* ---- page numbers ---- */
+:where(div.pages) {
+	margin: 6px 0;
+	font-size: 10pt;
+}
+
+:where(div.pages a) {
+	margin: 0 1px;
+}
+
+/* ---- footer ---- */
+:where(.footer) {
+	clear: both;
+	text-align: center;
+	font-size: 9pt;
+	margin: 24px 0 12px 0;
+	padding: 0 0 6px 0;
+}
+
+/* ---- hover preview boxes match a vichan reply ---- */
+:where(.hoverpost, .schan-pv) {
+	font-size: 10pt;
+}
+
+/* ============================================================
+   vichan behaviour (js/vichan.js): post menu, hidden posts, time, nav links
+   ============================================================ */
+
+:where(a.post-btn, a.post-btn:visited) {
+	display: inline-block;
+	width: 1em;
+	text-align: center;
+	font-size: 0.8em;
+	line-height: 1;
+	text-decoration: none;
+	opacity: 0.6;
+	transition: transform 0.1s;
+	cursor: pointer;
+}
+
+:where(a.post-btn:hover) {
+	opacity: 1;
+	text-decoration: none;
+}
+
+.schan-post-menu {
+	position: fixed;
+	z-index: 100001;
+	margin: 0;
+	padding: 2px 0;
+	list-style: none;
+	min-width: 120px;
+	font-size: 10pt;
+	border: 1px solid rgba(128, 128, 128, .8);
+	box-shadow: 2px 2px 6px rgba(0, 0, 0, .35);
+}
+
+.schan-post-menu li {
+	margin: 0;
+	padding: 0;
+}
+
+.schan-post-menu li a {
+	display: block;
+	padding: 3px 12px;
+	color: inherit;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.schan-post-menu li a:hover {
+	background: rgba(128, 128, 128, .25);
+}
+
+/* hidden post: only the intro line stays */
+.schan-post-hidden .files,
+.schan-post-hidden .message,
+.schan-post-hidden .body,
+.schan-post-hidden .extramedia,
+.schan-post-hidden .omittedposts,
+.schan-post-hidden > br {
+	display: none !important;
+}
+
+.schan-post-hidden p.intro::after {
+	content: " (post hidden)";
+	font-size: 0.85em;
+	opacity: 0.6;
+}
+
+:where(time) {
+	white-space: nowrap;
+}
+
+:where(.schan-nav) {
+	clear: both;
+	margin: 6px 0;
+	font-size: 10pt;
+}
+
+:where(.schan-nav a) {
+	text-decoration: underline;
+}
+
+:where(.schan-nav .schan-auto) {
+	margin-left: 6px;
+	cursor: pointer;
+}
+
+:where(.boardlist-bottom) {
+	clear: both;
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	margin: 12px 0 0 0;
+	padding: 3px 5px;
+	font-size: 9pt;
+}
+
+:where(.boardlist-bottom .boardlinks) {
+	position: static;
+}
+
+/* page links: Previous [0] [1] Next */
+div.pagenav {
+	display: block;
+	border: 0;
+	background: none;
+	padding: 0;
+	margin: 10px 0;
+	text-align: left;
+}
+
+div.pagenav .pagelink-cell {
+	opacity: 0.6;
+}
+
+div.pagenav .pagelink-cell + .pagelink-cell,
+div.pagenav a + a,
+div.pagenav .pagelink-cell + a,
+div.pagenav a + .pagelink-cell {
+	margin-left: 6px;
+}

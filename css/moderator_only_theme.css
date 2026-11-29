@@ -1,0 +1,11 @@
+.media-not-approved-text {
+    color: #ff0000;             /* bright red */
+    font-size: 24px;            /* large text */
+    font-weight: bold;          /* bold */
+    text-transform: uppercase;  /* optional: make it all caps */
+    text-shadow: 1px 1px 2px black; /* subtle shadow for contrast */
+    background-color: rgba(255, 0, 0, 0.2); /* optional semi-transparent background */
+    padding: 2px 6px;           /* some padding around the text */
+    z-index: 10;                /* ensure it appears above other elements */
+}
+
