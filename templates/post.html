@@ -1,0 +1,76 @@
+<!-- @@ backlinks -->
+ <small><span id="backlinks{{id}}" class="backlinks">{{links}}</span></small>
+<!-- @@ boardtag -->
+<span class="boardtag">[{{tag}}]</span> 
+<!-- @@ boardtag_link -->
+<span class="boardtag">[<a href="{{href}}">{{tag}}</a>]</span> 
+<!-- @@ buildPost_expandhtml -->
+<video {{dimensions}} style="position: static; pointer-events: inherit; display: inline; max-width: {{w}}vw; height: auto; max-height: 100%;" controls autoplay loop>
+	<source src="{{direct_link}}"></source>
+</video>
+<!-- @@ buildPost_expandhtml_2 -->
+<object type="application/x-shockwave-flash" data="{{direct_link}}" width="550" height="400">
+	<param name="movie" value="{{direct_link}}" />
+	<param name="quality" value="high" />
+	<param name="wmode" value="opaque" />
+	<embed src="{{direct_link}}" type="application/x-shockwave-flash" width="550" height="400" quality="high" wmode="opaque"></embed>
+</object>
+<!-- @@ buildPost_filehtml -->
+{{thumblink}}
+	<img src="{{thumb_src}}" alt="{{post_id}}" class="thumb post-image" id="thumbnail{{post_id_2}}"{{thumb_dims}}{{thumb_attr}}>
+</a>
+<!-- @@ buildPost_filehtml_2 -->
+<div id="expand{{post_id}}" style="display: none;">{{expandhtml}}</div>
+<div id="file{{post_id}}" class="thumb" style="display: none;"></div>
+<!-- @@ buildPost_return -->
+<div class="post reply" id="post{{post_id}}">
+<!-- @@ buildPost_return_2 -->
+<a id="{{post_id}}"></a>
+<p class="intro">{{boardtag}}<label>
+	{{delete_cb}}
+<!-- @@ buildPost_return_3 -->
+{{post_nameblock}}
+</label>
+<span class="reflink">
+	{{reflink}}
+</span>
+<!-- @@ buildPost_return_4 -->
+<div class="message body">
+{{message_html}}
+</div>
+<!-- @@ buildPost_return_5 -->
+</div>
+<!-- @@ delete_checkbox -->
+<input type="checkbox" name="delete[]" value="{{value}}"> 
+<!-- @@ expandhtml_image -->
+<a href="{{direct_link}}" onclick="return expandFile(event, '{{id}}');"><img src="{{prefix}}src/{{file}}" width="{{width}}" style="min-width: {{thumb_width}}px;min-height: {{thumb_height}}px;max-width: {{w}}vw;height: auto;"></a>
+<!-- @@ filesize -->
+<span class="filesize fileinfo">{{content}}</span>
+<!-- @@ filesize_embed -->
+<a href="{{direct_link}}" onclick="return expandFile(event, '{{id}}');">{{file_original}}</a>&ndash;({{file_hex}})
+<!-- @@ media_pending -->
+<span class="filesize">{{text}}</span><br><div id="thumbfile{{id}}">{{image}}</div>
+<!-- @@ omitted -->
+<span class="omittedposts">{{text}}</span>
+<!-- @@ op_open -->
+<div id="post{{id}}" class="op post">
+<!-- @@ post_open_compact -->
+<div id="{{id}}" class="post {{class}}">
+<!-- @@ reflink_index -->
+<a class="post_no" href="{{prefix}}res/{{thread}}.html#{{id}}">No.</a><a class="post_no" href="{{prefix}}res/{{thread}}.html#{{id}}">{{id}}</a>
+<!-- @@ reflink_thread -->
+<a class="post_no" href="{{thread}}.html#{{id}}">No.</a><a class="post_no" href="{{thread}}.html#q{{id}}" onclick="javascript:quotePost('{{id}}')">{{id}}</a>
+<!-- @@ reply_button -->
+&nbsp;[<a href="{{href}}">{{text}}</a>]
+<!-- @@ report_link -->
+<a href="{{href}}" title="{{title}}">R</a> 
+<!-- @@ staffip -->
+ <small class="staffip">[IP: <a href="{{href}}">{{ip}}</a>{{country}}{{banned}}]</small>
+<!-- @@ staffip_banned -->
+ <b>({{text}})</b>
+<!-- @@ status_icon -->
+ <img src="{{src}}" alt="{{text}}" title="{{text}}" width="16" height="16">
+<!-- @@ subject -->
+ <span class="filetitle subject">{{subject}}</span> 
+<!-- @@ thumbfile_open -->
+<br><div id="thumbfile{{id}}">

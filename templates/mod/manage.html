@@ -1,0 +1,61 @@
+<!-- @@ adminbar_option -->
+<option value="{{value}}"{{selected}}>{{slug}}</option>
+<!-- @@ adminbar_select -->
+ <select id="manageBoardSelect" onchange="if(this.value){window.location=this.value;}">{{options}}</select>
+<!-- @@ managePage -->
+		</div>
+		<hr width="90%">
+		<div class="replymode">{{txt_manage_mode}}</div>
+		{{text}}
+<!-- @@ managePage_body -->
+	<body{{onload}}>
+		{{switcher}}
+		<div class="adminbar">
+			{{adminbar}}
+		</div>
+		<div class="logo">
+<!-- @@ manageQuickActionsJS -->
+<script type="text/javascript">
+(function(){
+	var QUICK=['delete','deletefile','spoiler','approve','approvemedia','approvelinks','trustip','sticky','lock','clearreports','move'];
+	try{
+		var y=sessionStorage.getItem('schanScrollY');
+		if(y!==null){sessionStorage.removeItem('schanScrollY');window.addEventListener('load',function(){window.scrollTo(0,parseInt(y,10)||0);});}
+	}catch(e){}
+	function isQuick(a){
+		var q=(a.getAttribute('href')||'').split('?')[1]||'',parts=q.split('&');
+		for(var i=0;i<parts.length;i++){
+			var k=decodeURIComponent(parts[i].split('=')[0].replace(/^amp;/,''));
+			if(QUICK.indexOf(k)!==-1){return true;}
+		}
+		return false;
+	}
+	document.addEventListener('click',function(e){
+		if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey){return;}
+		var a=e.target;
+		while(a&&a.nodeName!=='A'){a=a.parentNode;}
+		if(!a||!a.classList||!a.classList.contains('managebtn')||!isQuick(a)||!window.fetch){return;}
+		e.preventDefault();
+		var href=a.href;
+		a.style.opacity='.5';
+		fetch(href,{credentials:'same-origin'}).then(function(r){
+			try{sessionStorage.setItem('schanScrollY',String(window.pageYOffset||0));}catch(e2){}
+			window.location.replace(window.location.href);
+		}).catch(function(){window.location.href=href;});
+	});
+})();
+</script>
+<!-- @@ modRenderPage_inject -->
+<script type="text/javascript">
+document.addEventListener('click', function (e) {
+	var a = e.target;
+	while (a && a.nodeName !== 'A') { a = a.parentNode; }
+	if (!a) { return; }
+	var h = a.getAttribute('href');
+	if (h && h.length > 1 && h.charAt(0) === '#') { e.preventDefault(); window.location.hash = h; }
+}, true);
+</script>
+<!-- @@ page_returnbox -->
+<div style="margin:8px 0;">{{button}}</div>
+<!-- @@ returnbutton -->
+<a href="{{url}}" class="managebutton" style="display:inline-block;text-decoration:none;">{{text}}</a>

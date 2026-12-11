@@ -1,0 +1,611 @@
+<!-- @@ pageFooter -->
+		<div class="footer">
+			something something engine keid
+		</div>
+	</body>
+</html>
+<!-- @@ pageHeader -->
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		{{nocache_meta}}
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<title>{{title}}</title>
+		<link rel="shortcut icon" href="{{favicon}}">
+		{{stylesheets}}
+		<style type="text/css">
+		{{text_css}}
+		</style>
+		{{head_extra}}
+		<script type="text/javascript">{{board_js}}</script>
+		<script type="text/javascript">
+		(function(){
+			var KEY = 'schan_hidethreads';
+			function load(){ try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
+			function save(o){ try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+			function keep(k){
+				return k.nodeName === 'A' || k.nodeName === 'LABEL' ||
+					(k.classList && (k.classList.contains('reflink') || k.classList.contains('threadtoggle') || k.classList.contains('intro')));
+			}
+			function mark(k, hide){
+				if (hide) { k.classList.add('schan-collapsed'); } else { k.classList.remove('schan-collapsed'); }
+			}
+			function apply(op, hide){
+				var k;
+				for (k = op.firstElementChild; k; k = k.nextElementSibling) {
+					if (!keep(k)) { mark(k, hide); }
+				}
+				for (k = op.nextElementSibling; k && k.nodeName !== 'HR' && !k.classList.contains('op'); k = k.nextElementSibling) {
+					mark(k, hide);
+				}
+			}
+			function replyLink(op){
+				// the [Reply] link only exists on board pages, so threads can't be collapsed from inside the thread
+				return op.querySelector('p.intro a[href^="res/"]');
+			}
+			function init(){
+				var st = document.createElement('style');
+				st.textContent = '.schan-collapsed{display:none !important;}';
+				document.head.appendChild(st);
+				var ops = document.querySelectorAll('#posts > div.op');
+				var hidden = load();
+				for (var i = 0; i < ops.length; i++) {
+					(function(op){
+						var reply = replyLink(op);
+						if (!reply) { return; }
+						var key = (window.currentBoard || '') + ':' + op.id.replace('post', '');
+						var box = document.createElement('span'), a = document.createElement('a');
+						box.className = 'threadtoggle';
+						box.style.cssText = 'display:inline-block;margin:0 4px 0 0;vertical-align:middle;';
+						a.href = '#';
+						a.title = 'Hide / show thread';
+						var img = document.createElement('img');
+						img.src = ((typeof schanRoot === 'string') ? schanRoot : '') + '/static/thumb/collapse.png';
+						img.alt = '[-]';
+						img.width = 13;
+						img.height = 13;
+						img.style.border = '0';
+						a.appendChild(img);
+						box.appendChild(a);
+						var intro = reply.closest('p.intro');
+						intro.insertBefore(box, intro.firstChild);
+						function set(hide){
+							a.title = hide ? 'Show thread' : 'Hide thread';
+							img.alt = hide ? '[+]' : '[-]';
+							img.style.opacity = hide ? '0.5' : '1';
+							apply(op, hide);
+						}
+						a.onclick = function(e){
+							e.preventDefault();
+							var hide = !hidden[key];
+							if (hide) { hidden[key] = 1; } else { delete hidden[key]; }
+							save(hidden);
+							set(hide);
+						};
+						set(!!hidden[key]);
+					})(ops[i]);
+				}
+			}
+			if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+		})();
+		</script>
+		<script type="text/javascript">
+		(function(){
+			var KEY = 'schan_5ch';
+			function enabled(){ try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+			function groups(){
+				var box = document.getElementById('posts'), out = [], cur = null, k;
+				if (!box) { return out; }
+				for (k = box.firstElementChild; k; k = k.nextElementSibling) {
+					if (k.nodeName === 'DIV' && k.classList.contains('op')) {
+						var tid = k.id.replace('post', '');
+						cur = { thread: tid, omitted: 0, items: [{ el: k, id: tid }] };
+						out.push(cur);
+						continue;
+					}
+					if (!cur) { continue; }
+					if (k.nodeName === 'HR') { cur = null; continue; }
+					if (k.classList.contains('omittedposts')) {
+						var m = /(\d+)/.exec(k.textContent);
+						cur.omitted = m ? parseInt(m[1], 10) : 0;
+						continue;
+					}
+					var td = (k.matches && k.matches('.reply[id^="post"]')) ? k : (k.querySelector ? k.querySelector('.reply[id^="post"]') : null);
+					if (td) { cur.items.push({ el: td, id: td.id.replace('post', '') }); }
+				}
+				for (var g = 0; g < out.length; g++) {
+					for (var i = 0; i < out[g].items.length; i++) {
+						out[g].items[i].num = (i === 0) ? 1 : (1 + out[g].omitted + i);
+					}
+				}
+				return out;
+			}
+			function setText(a, text, real){
+				if (!a.hasAttribute('data-orig5')) { a.setAttribute('data-orig5', a.textContent); }
+				a.textContent = text;
+				if (real) { a.title = real; }
+			}
+			function render(){
+				var box = document.getElementById('posts');
+				if (!box) { return; }
+				var i, j, restore = box.querySelectorAll('[data-orig5]');
+				for (i = 0; i < restore.length; i++) {
+					restore[i].textContent = restore[i].getAttribute('data-orig5');
+					restore[i].removeAttribute('data-orig5');
+					restore[i].removeAttribute('title');
+				}
+				if (!enabled()) { return; }
+				var gs = groups(), map = {};
+				for (i = 0; i < gs.length; i++) {
+					for (j = 0; j < gs[i].items.length; j++) { map[gs[i].thread + ':' + gs[i].items[j].id] = gs[i].items[j].num; }
+				}
+				for (i = 0; i < gs.length; i++) {
+					for (j = 0; j < gs[i].items.length; j++) {
+						var it = gs[i].items[j];
+						var ref = it.el.querySelector('.reflink');
+						if (ref) {
+							var as = ref.getElementsByTagName('a');
+							for (var x = 0; x < as.length; x++) {
+								if (as[x].textContent === it.id) { setText(as[x], String(it.num), 'No.' + it.id); break; }
+							}
+						}
+						var links = it.el.getElementsByTagName('a');
+						for (var y = 0; y < links.length; y++) {
+							var t = links[y].textContent, q = /^>>(\d+)/.exec(t);
+							if (!q || q[0].length !== t.length || links[y].hasAttribute('data-orig5')) { continue; }
+							var href = links[y].getAttribute('href') || '', parts = href.split('#'), tm = /(\d+)\.html/.exec(parts[0]);
+							var key = (tm ? tm[1] : gs[i].thread) + ':' + q[1];
+							if (map.hasOwnProperty(key)) { setText(links[y], '>>' + map[key], 'No.' + q[1]); }
+						}
+					}
+				}
+			}
+			window.schan5chRender = render;
+			var timer = null;
+			function later(){ if (timer) { clearTimeout(timer); } timer = setTimeout(render, 60); }
+			function init(){
+				render();
+				var box = document.getElementById('posts');
+				if (box && window.MutationObserver) { new MutationObserver(later).observe(box, { childList: true }); }
+			}
+			if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+			window.addEventListener('load', render);
+		})();
+		</script>
+		<script type="text/javascript">
+		(function(){
+			// Messages and errors as a popup. schanNotify(text) shows one, and alert() is pointed at it so every
+			// message the board scripts raise (post errors, poll errors, file limits ...) appears the same way.
+			var queue = [], overlay = null, textEl = null, btn = null, shown = false, lastFocus = null;
+			function build(){
+				overlay = document.createElement('div');
+				overlay.id = 'schanNotice';
+				overlay.setAttribute('role', 'alertdialog');
+				overlay.setAttribute('aria-modal', 'true');
+				overlay.style.cssText = 'display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:100001;background:rgba(0,0,0,.45);';
+				var win = document.createElement('div');
+				win.className = 'reply post';
+				win.style.cssText = 'position:absolute;top:20%;left:50%;transform:translateX(-50%);width:440px;max-width:92vw;max-height:70vh;margin:0;padding:14px 18px;border:1px solid;box-sizing:border-box;overflow:auto;text-align:center;';
+				textEl = document.createElement('div');
+				textEl.style.cssText = 'margin:6px 0 14px;white-space:pre-wrap;overflow-wrap:break-word;';
+				btn = document.createElement('input');
+				btn.type = 'button';
+				btn.value = 'OK';
+				win.appendChild(textEl);
+				win.appendChild(btn);
+				overlay.appendChild(win);
+				document.body.appendChild(overlay);
+				btn.addEventListener('click', next);
+				overlay.addEventListener('click', function(e){ if (e.target === overlay) { next(); } });
+				document.addEventListener('keydown', function(e){
+					if (shown && (e.key === 'Escape' || e.keyCode === 27)) { e.stopImmediatePropagation(); e.preventDefault(); next(); }
+				}, true);
+			}
+			function next(){
+				if (queue.length === 0) {
+					shown = false;
+					if (overlay) { overlay.style.display = 'none'; }
+					if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+					return;
+				}
+				if (!shown) { lastFocus = document.activeElement; }
+				textEl.textContent = queue.shift();
+				overlay.style.display = 'block';
+				shown = true;
+				btn.focus();
+			}
+			function notify(msg){
+				queue.push(msg === undefined || msg === null ? '' : String(msg));
+				function go(){ if (!overlay) { build(); } if (!shown) { next(); } }
+				if (document.body) { go(); } else { document.addEventListener('DOMContentLoaded', go); }
+			}
+			window.schanNotify = notify;
+			window.alert = notify;
+		})();
+		</script>
+		<script type="text/javascript">
+		(function(){
+			function apply(){
+				var css = '';
+				try { css = localStorage.getItem('schan_usercss') || ''; } catch (e) {}
+				var el = document.getElementById('schanUserCSS');
+				if (css === '') {
+					if (el && el.parentNode) { el.parentNode.removeChild(el); }
+					return;
+				}
+				if (!el) { el = document.createElement('style'); el.id = 'schanUserCSS'; }
+				el.textContent = css;
+				document.head.appendChild(el);
+			}
+			window.schanApplyUserCSS = apply;
+			apply();
+			document.addEventListener('DOMContentLoaded', apply);
+			window.addEventListener('load', apply);
+		})();
+		</script>
+		<script type="text/javascript">
+		(function(){
+			var NL = String.fromCharCode(10);
+
+			// > green, < orange, ^ blue
+			function lineClass(t){
+				if (/^\s*</.test(t)) { return 'orangetext'; }
+				if (/^\s*\^/.test(t)) { return 'bluetext'; }
+				if (/^\s*>(?!>)/.test(t)) { return 'greentext'; }
+				return '';
+			}
+			function flush(msg, line){
+				var j, first = null;
+				for (j = 0; j < line.length; j++) {
+					if (line[j].nodeType === 3 && line[j].nodeValue.trim() === '') { continue; }
+					first = line[j];
+					break;
+				}
+				if (!first || first.nodeType !== 3) { return; }
+				var c = lineClass(first.nodeValue);
+				if (c === '') { return; }
+				var sp = document.createElement('span');
+				sp.className = c;
+				msg.insertBefore(sp, line[0]);
+				for (j = 0; j < line.length; j++) { sp.appendChild(line[j]); }
+			}
+			function colourOne(msg){
+				if (msg.getAttribute('data-lc')) { return; }
+				msg.setAttribute('data-lc', '1');
+				var nodes = Array.prototype.slice.call(msg.childNodes), line = [], i;
+				for (i = 0; i < nodes.length; i++) {
+					if (nodes[i].nodeName === 'BR') { flush(msg, line); line = []; } else { line.push(nodes[i]); }
+				}
+				flush(msg, line);
+			}
+
+			// [Quote] button, whole post as greentext
+			function postText(ref){
+				var box = ref.closest ? ref.closest('div.op, td.reply, div.reply') : null;
+				var msg = box ? box.querySelector('.message') : null;
+				if (!msg) { return ''; }
+				var c = msg.cloneNode(true), n, i;
+				n = c.querySelectorAll('.omittedposts');
+				for (i = 0; i < n.length; i++) { n[i].parentNode.removeChild(n[i]); }
+				n = c.querySelectorAll('br');
+				for (i = 0; i < n.length; i++) { n[i].parentNode.replaceChild(document.createTextNode(NL), n[i]); }
+				n = c.querySelectorAll('img');
+				for (i = 0; i < n.length; i++) { n[i].parentNode.replaceChild(document.createTextNode(n[i].getAttribute('alt') || ''), n[i]); }
+				return c.textContent;
+			}
+			function quote(ref, id){
+				var ta = document.getElementById('message');
+				if (!ta) { return; }
+				var lines = postText(ref).split(NL), out = ['>>' + id], i, t;
+				for (i = 0; i < lines.length; i++) {
+					t = lines[i].trimEnd ? lines[i].trimEnd() : lines[i].trim();
+					if (t.trim() === '') { continue; }
+					out.push('>' + (t.charAt(0) === '>' ? ' ' : '') + t);
+				}
+				var text = out.join(NL) + NL, v = ta.value, s = ta.selectionStart, e = ta.selectionEnd;
+				if (typeof s !== 'number') { s = e = v.length; }
+				if (s > 0 && v.charAt(s - 1) !== NL) { text = NL + text; }
+				ta.value = v.slice(0, s) + text + v.slice(e);
+				ta.focus();
+				var pos = s + text.length;
+				if (ta.setSelectionRange) { ta.setSelectionRange(pos, pos); }
+			}
+			function addButton(ref){
+				if (ref.getAttribute('data-qb')) { return; }
+				var link = ref.querySelector('a[href*="#q"]'), m = link ? /#q(\d+)/.exec(link.getAttribute('href') || '') : null;
+				if (!m) { return; }
+				ref.setAttribute('data-qb', '1');
+				var a = document.createElement('a');
+				a.href = '#';
+				a.className = 'quotebtn';
+				a.title = 'Quote this whole post as greentext';
+				a.textContent = 'Quote';
+				a.onclick = function(ev){ ev.preventDefault(); quote(ref, m[1]); };
+				ref.appendChild(document.createTextNode(' '));
+				ref.appendChild(a);
+			}
+
+			function all(){
+				var i, m = document.querySelectorAll('.message'), r = document.querySelectorAll('.reflink');
+				for (i = 0; i < m.length; i++) { colourOne(m[i]); }
+				for (i = 0; i < r.length; i++) { addButton(r[i]); }
+			}
+			function init(){
+				all();
+				var box = document.getElementById('posts');
+				if (box && window.MutationObserver) { new MutationObserver(all).observe(box, { childList: true, subtree: true }); }
+			}
+			document.addEventListener('schan:updated', all);
+			if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+		})();
+		</script>
+		<script src="{{jquery}}"></script>
+		<script src="{{schanjs}}"></script>
+		{{ruffle_js}}
+		<script type="text/javascript">
+		function toggleMailWord(cb){
+			var f=document.getElementById("emailfield");
+			if(cb.checked){
+				var other=document.getElementsByName(cb.name==="sage"?"bump":"sage")[0];
+				if(other){other.checked=false;}
+				if(f){
+					var cur=f.value.toLowerCase();
+					if(cur!=="sage"&&cur!=="bump"){
+						f.setAttribute("data-prev", f.value);
+					}
+					f.value=cb.name;
+				}
+			} else if(f&&f.value.toLowerCase()===cb.name){
+				f.value=f.getAttribute("data-prev")||"";
+			}
+			return true;
+		}
+		function toggleSage(cb){return toggleMailWord(cb);}
+		</script>
+		{{poll_js}}
+		<script type="text/javascript">
+		window.expandFile = function(e, id){
+			if (e && (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1)) { return true; }
+			var thumb = document.getElementById('thumbfile' + id);
+			var full = document.getElementById('file' + id);
+			var src = document.getElementById('expand' + id);
+			if (!thumb || !full || !src) { return true; }
+			if (full.style.display === 'none' || full.style.display === '') {
+				if (full.getAttribute('data-loaded') !== '1') {
+					var html = src.textContent || src.innerHTML;
+					try { html = decodeURIComponent(html); } catch (x) {}
+					if (/<(video|object)[ >]/i.test(html)) {
+						// videos/flash can't be clicked shut, so they get a close button beside the player
+						// (player isn't moved, otherwise playback restarts)
+						var mkClose = function(){
+							var c = document.createElement('a');
+							c.href = '#';
+							c.className = 'expandclose';
+							c.title = 'Close (Esc)';
+							// an image and not a text x, liveupdate.php compares text length and would redraw the post
+							c.innerHTML = '<img src="' + ((typeof schanRoot === 'string') ? schanRoot : '') + '/static/thumb/collapse.png" alt="[-]" width="13" height="13" style="display:block;border:0;">';
+							c.style.cssText = 'flex:0 0 auto;display:block;line-height:0;text-decoration:none;cursor:pointer;';
+							c.onclick = function(ev){
+								ev.preventDefault();
+								ev.stopPropagation();
+								window.expandFile(null, id);
+							};
+							return c;
+						};
+						var row = document.createElement('div');
+						row.className = 'expandrow';
+						row.style.cssText = 'display:flex;align-items:flex-start;gap:3px;max-width:100%;';
+						var inner = document.createElement('div');
+						inner.style.cssText = 'min-width:0;';
+						inner.innerHTML = html;
+						row.appendChild(mkClose());
+						row.appendChild(inner);
+						full.innerHTML = '';
+						full.appendChild(row);
+						full.setAttribute('data-closable', '1');
+					} else {
+						full.innerHTML = html;
+					}
+					full.setAttribute('data-loaded', '1');
+				}
+				thumb.style.display = 'none';
+				full.style.display = full.getAttribute('data-closable') === '1' ? 'inline-block' : 'block';
+				if (full.getAttribute('data-closable') === '1') { window.schanLastClosable = id; }
+			} else {
+				full.style.display = 'none';
+				full.innerHTML = '';
+				full.removeAttribute('data-loaded');
+				full.removeAttribute('data-closable');
+				if (window.schanLastClosable === id) { window.schanLastClosable = null; }
+				thumb.style.display = '';
+			}
+			if (e && e.preventDefault) { e.preventDefault(); }
+			return false;
+		};
+		// esc closes the last opened video/flash only
+		document.addEventListener('keydown', function(e){
+			if (e.key !== 'Escape') { return; }
+			var t = e.target;
+			if (t && (t.nodeName === 'INPUT' || t.nodeName === 'TEXTAREA' || t.nodeName === 'SELECT')) { return; }
+			var id = window.schanLastClosable;
+			var f = id ? document.getElementById('file' + id) : null;
+			if (f && f.getAttribute('data-closable') === '1') { window.expandFile(null, id); }
+		});
+		</script>
+		<script type="text/javascript">
+		(function(){
+			var pv = null, curThumb = null, lastX = 0, lastY = 0;
+			var MARGIN = 20;
+
+			function fileExt(url){
+				return url.split('#')[0].split('?')[0].split('.').pop().toLowerCase();
+			}
+
+			function previewURL(img){
+				var a = img.parentNode;
+				while (a && a.nodeName !== 'A') { a = a.parentNode; }
+				if (!a) { return null; }
+				var href = a.getAttribute('href') || '';
+				if (href === '' || href === '#') { return null; }
+				var ext = fileExt(href);
+				if (['jpg','jpeg','png','gif','webp','svg','webm','mp4'].indexOf(ext) === -1) { return null; }
+				return {url: href, video: (ext === 'webm' || ext === 'mp4')};
+			}
+
+			function position(){
+				if (!pv) { return; }
+				var vw = document.documentElement.clientWidth;
+				var vh = window.innerHeight;
+				var rightSpace = vw - lastX - MARGIN * 2;
+				var leftSpace = lastX - MARGIN * 2;
+				var onRight = rightSpace >= leftSpace;
+				var maxW = Math.max(100, onRight ? rightSpace : leftSpace);
+				var maxH = vh - 10;
+				pv.style.maxWidth = maxW + 'px';
+				pv.style.maxHeight = maxH + 'px';
+
+				var w = pv.offsetWidth, h = pv.offsetHeight;
+				var left = onRight ? lastX + MARGIN : lastX - MARGIN - w;
+				var top = lastY - h / 2;
+				if (top + h > vh - 5) { top = vh - h - 5; }
+				if (top < 5) { top = 5; }
+				pv.style.left = Math.max(0, left) + 'px';
+				pv.style.top = top + 'px';
+			}
+
+			function hide(){
+				if (pv) {
+					if (pv.pause) { try { pv.pause(); } catch (e) {} }
+					if (pv.parentNode) { pv.parentNode.removeChild(pv); }
+					pv = null;
+				}
+				curThumb = null;
+			}
+
+			function show(img, info){
+				hide();
+				curThumb = img;
+				var el;
+				if (info.video) {
+					el = document.createElement('video');
+					el.muted = true;
+					el.loop = true;
+					el.autoplay = true;
+					el.setAttribute('playsinline', '');
+					el.addEventListener('loadedmetadata', position);
+				} else {
+					el = document.createElement('img');
+					el.addEventListener('load', position);
+				}
+				el.style.cssText = 'position:fixed;z-index:99999;pointer-events:none;display:block;'
+					+ 'border:0;background:#000;box-shadow:0 0 6px rgba(0,0,0,.6);'
+					+ 'width:auto;height:auto;left:0;top:0;';
+				el.src = info.url;
+				pv = el;
+				document.body.appendChild(el);
+				position();
+				if (info.video && el.play) { var p = el.play(); if (p && p.catch) { p.catch(function(){}); } }
+			}
+
+			document.addEventListener('mouseover', function(e){
+				var t = e.target;
+				if (!t || t.nodeName !== 'IMG' || !t.classList.contains('thumb')) { return; }
+				try { var hv = localStorage.getItem('schan_hover'); if (hv === '0' || (hv === null && window.schanDefaults && window.schanDefaults.hover === false)) { return; } } catch (e) {}
+				if (t.getAttribute('data-spoiler')) { return; }
+				var info = previewURL(t);
+				if (!info) { return; }
+				lastX = e.clientX; lastY = e.clientY;
+				show(t, info);
+			});
+			document.addEventListener('mousemove', function(e){
+				if (!pv) { return; }
+				lastX = e.clientX; lastY = e.clientY;
+				position();
+			});
+			document.addEventListener('mouseout', function(e){
+				if (e.target === curThumb) { hide(); }
+			});
+			document.addEventListener('mousedown', hide);
+			document.addEventListener('scroll', function(){ if (pv) { position(); } }, true);
+			window.addEventListener('blur', hide);
+		})();
+		</script>
+		{{js_captcha}}
+	</head>
+<!-- @@ pageStylesheets_return -->
+<script type="text/javascript">
+(function(){
+	var styles = {{styles_json}};
+	var defaultStyle = {{default_json}};
+	function has(name){ return Object.prototype.hasOwnProperty.call(styles, name); }
+	function store(name){ try { localStorage.setItem('schan_style', name); } catch (e) {} }
+
+	// Write the theme link right here, while the page is still being parsed: the browser holds the first paint
+	// until it has loaded, and it is the visitor's saved theme from the start (no default theme flashing first)
+	var first = '';
+	try { first = localStorage.getItem('schan_style') || ''; } catch (e) {}
+	if (first === '' || !has(first)) { first = defaultStyle; }
+	if (has(first)) {
+		var tag = document.createElement('div');
+		var lnk = document.createElement('link');
+		lnk.rel = 'stylesheet';
+		lnk.type = 'text/css';
+		lnk.href = styles[first];
+		lnk.id = 'mainStylesheet';
+		lnk.setAttribute('data-style', first);
+		tag.appendChild(lnk);
+		document.write(tag.innerHTML);
+	}
+
+	// Swaps the style link. The old style stays until the new one has loaded (never a page with no style),
+	// and a style that fails to load is dropped and the current one kept. Safe to call again with the same name.
+	var pending = null;
+	function dropPending(){
+		if (pending) {
+			pending.onload = pending.onerror = null;
+			if (pending.parentNode) { pending.parentNode.removeChild(pending); }
+			pending = null;
+		}
+	}
+	window.schanSetStyle = function(name, save){
+		if (!has(name)) { return false; }
+		var cur = document.getElementById('mainStylesheet');
+		if (!cur) { return false; }
+		if (pending && pending.getAttribute('data-style') === name) {
+			return true;
+		}
+		dropPending();
+		if (cur.getAttribute('data-style') === name) {
+			if (save) { store(name); }
+			return true;
+		}
+		var next = document.createElement('link');
+		next.rel = 'stylesheet';
+		next.type = 'text/css';
+		next.href = styles[name];
+		next.setAttribute('data-style', name);
+		pending = next;
+		next.onload = function(){
+			next.onload = next.onerror = null;
+			pending = null;
+			if (cur.parentNode) { cur.parentNode.removeChild(cur); }
+			next.id = 'mainStylesheet';
+			if (save) { store(name); }
+			try { document.dispatchEvent(new CustomEvent('schanstylechange', { detail: name })); } catch (e) {}
+		};
+		next.onerror = function(){
+			next.onload = next.onerror = null;
+			pending = null;
+			if (next.parentNode) { next.parentNode.removeChild(next); }
+		};
+		cur.parentNode.insertBefore(next, cur.nextSibling);
+		return true;
+	};
+
+	// pages built before this version still carry alternate style links, they are no longer used
+	var old = document.querySelectorAll('link[rel~="alternate"][rel~="stylesheet"]');
+	for (var i = 0; i < old.length; i++) { if (old[i].parentNode) { old[i].parentNode.removeChild(old[i]); } }
+
+})();
+</script>

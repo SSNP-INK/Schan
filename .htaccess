@@ -1,0 +1,88 @@
+# index.php first so the live PHP home page (Manage > Home page > file type PHP) is used when it exists
+DirectoryIndex index.php index.html
+Options -Indexes
+AddCharset UTF-8 .html
+AddCharset UTF-8 .php
+AddType font/ttf .ttf
+AddType font/otf .otf
+AddType font/woff .woff
+AddType font/woff2 .woff2
+
+<IfModule mod_headers.c>
+Header unset ETag
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+# uploaded SVGs opened directly run in a sandbox with no scripts
+<FilesMatch "\.svg$">
+Header set Content-Security-Policy "sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data:"
+</FilesMatch>
+# stylesheets are never cached, so a CSS change shows on the next page load
+<FilesMatch "\.css$">
+Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
+Header set Pragma "no-cache"
+Header set Expires "0"
+</FilesMatch>
+<Files *.html>
+Header add Pragma "no-cache"
+Header add Cache-Control "no-cache"
+Header unset Vary
+</Files>
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/x-icon "access plus 2592000 seconds"
+ExpiresByType text/javascript "access plus 216000 seconds"
+ExpiresByType application/x-javascript "access plus 216000 seconds"
+ExpiresByType image/gif "access plus 2592000 seconds"
+ExpiresByType image/jpeg "access plus 2592000 seconds"
+ExpiresByType image/png "access plus 2592000 seconds"
+ExpiresByType image/webp "access plus 2592000 seconds"
+ExpiresByType image/svg+xml "access plus 2592000 seconds"
+ExpiresByType font/ttf "access plus 2592000 seconds"
+ExpiresByType application/javascript "access plus 216000 seconds"
+ExpiresByType audio/webm "access plus 2592000 seconds"
+ExpiresByType video/webm "access plus 2592000 seconds"
+ExpiresByType audio/mp4 "access plus 2592000 seconds"
+ExpiresByType video/mp4 "access plus 2592000 seconds"
+ExpiresByType application/x-shockwave-flash "access plus 2592000 seconds"
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/text text/html text/plain text/xml text/css text/javascript application/x-javascript application/javascript application/json image/svg+xml font/ttf
+</IfModule>
+
+<IfModule mod_alias.c>
+RedirectMatch 404 (.*)\.accounts$
+RedirectMatch 404 (.*)\.(bak|imported|lock)$
+RedirectMatch 404 (.*)\.bans$
+RedirectMatch 404 (.*)\.keywords$
+RedirectMatch 404 (.*)\.logs$
+RedirectMatch 404 (.*)\.posts$
+RedirectMatch 404 (.*)\.reports$
+RedirectMatch 404 (.*)\.schan.db$
+RedirectMatch 404 (.*)instance_config(\.backup)?\.php$
+# Schan multi-board rewrite rules.
+# Pretty URLs like /tech/ are handled by imgboard.php when the folder does not
+# yet exist. Once a board has been created and its index generated, Apache
+# serves the static files directly and the rewrite never fires.
+
+RewriteEngine On
+
+# If the request is for a real file or directory, serve it as-is.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Sitemap extension: /sitemap.xml, /sitemap-*.xml and /robots.txt (only when there is no real robots.txt file,
+# the rule above already served it). sitemap.php answers 404 while the extension is not installed.
+RewriteRule ^(sitemap(-[a-z0-9._-]+)?\.xml)$ sitemap.php?f=$1 [L]
+RewriteRule ^robots\.txt$ sitemap.php?f=robots.txt [L]
+
+# /slug/ and /slug  ->  imgboard.php?board=slug
+RewriteRule ^([a-z0-9_-]{1,64})/?$ imgboard.php?board=$1 [L,QSA]
+
+# /slug/res/N.html when the file does not exist yet  ->  rebuild via imgboard.php
+RewriteRule ^([a-z0-9_-]{1,64})/res/([0-9]+)\.html$ imgboard.php?board=$1&thread=$2 [L,QSA]
+</IfModule>

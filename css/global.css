@@ -1,0 +1,1279 @@
+/* ---------- Fonts ----------
+ * Fonts are not forced here, so a style (css/<name>.css) can set its own with @font-face + font-family.
+ * In a style the font url is relative to that css file, e.g. url('fonts/saitamaar.ttf') = css/fonts/saitamaar.ttf */
+
+#schanUserCssText {
+	font-family: monospace !important;
+}
+
+/* ---------- Global responsive foundation ---------- */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	padding: 8px;
+	margin: 0 0 auto;
+	max-width: 100%;
+	overflow-x: hidden;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+}
+
+img,
+video,
+iframe {
+	max-width: 100%;
+	height: auto;
+}
+
+blockquote blockquote {
+	margin-left: 0;
+}
+
+form {
+	margin-bottom: 0;
+}
+
+hr {
+	clear: both;
+	border: 0 none;
+	height: 1px;
+}
+
+/* ---------- Post area ---------- */
+.aa {
+	white-space: pre;
+	text-align: left;
+	font-family: IPAMonaPGothic, Mona, 'MS PGothic', YOzFontAA97 !important;
+	overflow-x: auto;
+	max-width: 100%;
+}
+
+/* ---------- Thumbnails ---------- */
+.thumb {
+	border: none;
+	float: left;
+	margin: 4px 20px;
+	max-width: 100%;
+	height: auto;
+}
+
+.nothumb {
+	float: left;
+	background: #eee;
+	border: 2px dashed #aaa;
+	text-align: center;
+	margin: 2px 20px;
+	padding: 1em 0.5em;
+	max-width: 100%;
+}
+
+/* ---------- Messages ---------- */
+.message {
+	margin: 1em 25px;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+}
+
+.reply .message {
+	margin-bottom: 5px;
+}
+
+.reflink a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.reflink a:hover {
+	color: #800000;
+}
+
+.reply .filesize {
+	margin-left: 20px;
+}
+
+/* ---------- Hover post ---------- */
+.hoverpost {
+	display: block;
+	clear: both;
+	padding: 5px;
+	border: 1px solid rgba(0, 0, 0, .15);
+	border-right-color: rgba(0, 0, 0, .5);
+	border-bottom-color: rgba(0, 0, 0, .5);
+	max-width: 100%;
+}
+
+/* ---------- Spoilers ---------- */
+.spoiler {
+	text-decoration: none;
+	color: transparent;
+	text-shadow: 0 0 10px #000000;
+}
+
+.spoiler:hover {
+	color: inherit;
+	text-shadow: none;
+}
+
+/* ---------- Moderation / admin ---------- */
+.userdelete {
+	float: right;
+	text-align: center;
+	white-space: nowrap;
+}
+
+.doubledash {
+	vertical-align: top;
+	clear: both;
+	float: left;
+	font-size: 1.75em;
+}
+
+.moderator {
+	color: #FF0000;
+}
+
+.managebutton {
+	font-size: 15px;
+	height: 28px;
+	margin: 0.2em;
+}
+
+.banmessage {
+	color: red;
+	font-weight: bold;
+}
+
+/* ---------- Footer / rules ---------- */
+.footer {
+	clear: both;
+	text-align: center;
+}
+
+.rules {
+	padding-left: 5px;
+}
+
+.rules ul {
+	margin: 0;
+	padding-left: 0;
+}
+
+/* ---------- Floating posts ---------- */
+.floatpost {
+	float: right;
+	clear: both;
+	max-width: 100%;
+}
+
+/* ---------- Catalog ---------- */
+.catalogpost {
+	display: inline-block;
+	vertical-align: top;
+	overflow: hidden;
+	white-space: nowrap;
+	text-align: center;
+	text-overflow: ellipsis;
+	min-width: 100px;
+	max-width: 100%;
+	padding: 0 3px 3px;
+}
+
+/* ---------- Login / admin bar ---------- */
+.login {
+	text-align: center;
+}
+
+.adminbar {
+	text-align: right;
+	clear: both;
+	float: right;
+	max-width: 100%;
+}
+
+.adminbar a:link,
+.adminbar a:visited,
+.adminbar a:active,
+.adminbar a:hover {
+	text-decoration: none;
+}
+
+#switchStylesheet {
+	margin-left: 5px;
+}
+
+#newreplies {
+	margin: 5px 0 0 2px;
+	font-weight: bold;
+}
+
+/* ---------- BBCode rendering ---------- */
+.bbscroll {
+	max-height: 200px;
+	overflow-y: auto;
+	overflow-x: auto;
+	border: 1px solid #ccc;
+	padding: 4px 8px;
+	margin: 4px 0;
+	background: rgba(0, 0, 0, 0.03);
+	max-width: 100%;
+	-webkit-overflow-scrolling: touch;
+}
+
+.bbcquote {
+	border-left: 3px solid #999;
+	margin: 4px 0 4px 8px;
+	padding: 2px 8px;
+	color: #555;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+}
+
+/* ---------- Board switcher ---------- */
+#switchBoard {
+	margin-left: 5px;
+}
+
+/* ---------- Board header ---------- */
+/* colours come from the active theme (h1 / .boarddesc); these only reset what .logo passes down */
+:where(.logo .boardslug, .logo .boardtitle, .logo .boarddesc) {
+	opacity: 1;
+	filter: none;
+}
+
+/* ---------- Board bar ---------- */
+.boardbar {
+	font-size: 0.9em;
+	flex-wrap: wrap;
+}
+
+.boardbar a.current {
+	font-weight: bold;
+}
+
+/* ---------- Poll ---------- */
+.poll {
+	margin: 10px 0;
+	padding: 8px;
+	border: 1px solid #d9bfb7;
+	background: #f0e0d6;
+	max-width: 100%;
+}
+
+.pollquestion {
+	font-weight: bold;
+	margin-bottom: 6px;
+}
+
+.polloption {
+	margin: 2px 0;
+}
+
+.pollmeta {
+	font-size: 0.85em;
+	margin-top: 6px;
+	color: #666;
+}
+
+/* ---------- Text colors ---------- */
+.unkfunc,
+.greentext {
+	color: #789922;
+}
+
+.orangetext {
+	color: #e08a00;
+}
+
+.bluetext {
+	color: #3b7dd8;
+}
+
+/* ============================================================
+   Yotsuba layout (stock theme compatibility)
+   css/yotsuba.css is the stock colour file; it carries no layout of its own and its
+   selectors (div.post.reply, th, div.pages ...) differ from this board's markup. These rules
+   map the same palette onto our markup. Everything sits inside :where() (zero specificity),
+   so any other theme's own rules always override them.
+   ============================================================ */
+:where(body) {
+	font-family: arial, helvetica, sans-serif;
+	font-size: 10pt;
+	margin-top: 5px;
+}
+
+:where(.logo) {
+	font-family: Tahoma, sans-serif;
+	font-size: 28px;
+	font-weight: bold;
+	margin-top: 0;
+	text-align: center;
+	clear: both;
+}
+
+:where(.reply) {
+	background-color: #f0e0d6;
+	border: 1px solid #d9bfb7;
+	border-left: none;
+	border-top: none;
+	display: table;
+	padding: 2px;
+}
+
+:where(.postblock) {
+	background-color: #ea8;
+	color: #800;
+	font-size: 10pt;
+	font-weight: 700;
+	border: 1px solid #800;
+	padding: 0 5px;
+}
+
+:where(.filetitle) {
+	color: #d00;
+	font-weight: bold;
+	font-size: 1em;
+}
+
+:where(.postername, .postertrip) {
+	color: #117743;
+}
+
+:where(.postername) {
+	font-weight: bold;
+}
+
+:where(.omittedposts) {
+	color: #707070;
+}
+
+:where(.adminbar) {
+	font-size: 9pt;
+	color: #b86;
+}
+
+:where(.rules) {
+	font-size: 11px;
+}
+
+:where(.replymode) {
+	display: none;
+}
+
+:where(#rotating-banner) {
+	border: 1px solid #800;
+}
+
+:where(td.doubledash) {
+	font-size: 0;
+	position: relative;
+}
+
+:where(td.doubledash)::before {
+	content: ">>";
+	color: #e0bfb7;
+	font-size: 10pt;
+}
+
+/* page list */
+:where(table[style*="inline-block"]) {
+	font-size: 13px;
+	margin: 0;
+	float: left;
+	border-collapse: collapse;
+	background: #f0e0d6;
+	border-top: none;
+	border-left: none;
+	border-right: 1px solid #d9bfb7;
+	border-bottom: 1px solid #d9bfb7;
+	color: #b86;
+}
+
+:where(table[style*="inline-block"] td) {
+	padding: 3px 7px;
+	border: none;
+	background: #f0e0d6;
+	color: #b86;
+}
+
+:where(table[style*="inline-block"] a) {
+	text-decoration: none;
+}
+
+/* catalog */
+:where(.catalogpost) {
+	margin: 10px;
+}
+
+:where(#posts .catalogpost) {
+	display: inline-block;
+	vertical-align: top;
+}
+
+:where(#posts:has(.catalogpost)) {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+:where(.catalogpost b) {
+	font-size: 11px;
+}
+
+:where(.catalogpost img) {
+	max-width: 150px;
+	max-height: 150px;
+	height: auto;
+	width: auto;
+	box-shadow: 0 0 5px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Layout fixes: centre what was stuck to the left edge ---------- */
+:where(.postarea) {
+	text-align: center;
+	clear: both;
+}
+
+:where(.postarea table.postform) {
+	margin: 0 auto;
+	text-align: left;
+	max-width: 100%;
+}
+
+:where(.postarea table.postform textarea, .postarea table.postform input[type="text"]) {
+	max-width: 100%;
+}
+
+:where(.searchbar) {
+	text-align: left;
+}
+
+:where(.boardbanner) {
+	clear: both;
+}
+
+:where(.logo .boardbanner + *) {
+	margin-top: 4px;
+}
+
+/* ============================================================
+   MEDIA QUERIES
+   (minimal — mobile matches desktop as closely as possible;
+    only changes needed to prevent overflow / unreadable layout)
+   ============================================================ */
+
+@media (max-width: 480px) {
+	/* body needs a touch less padding so content fits */
+	body {
+		padding: 4px;
+	}
+
+	/* large left/right message margins waste space on narrow screens */
+	.message {
+		margin: 1em 8px;
+	}
+
+	/* huge doubledash glyph overflows the reply column on narrow screens */
+	.doubledash {
+		font-size: 1.2em;
+	}
+
+	/* adminbar floats right by default and collides with content when narrow */
+	.adminbar {
+		float: none;
+		text-align: center;
+		margin-bottom: 5px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* ============================================================
+   Base layout
+   Stock colour-only stylesheets (yotsuba.css, tomorrow.css, ...) carry no layout of their own and
+   expect a separate base layout. This is that layout, written for Schan's post markup:
+
+     div.op.post / div.post.reply
+       p.intro  (span.subject, label > span.name / span.trip, span.reflink > a.post_no)
+       div.files > div.file  (span.fileinfo, img.post-image)
+       div.body
+
+   Everything is inside :where() (zero specificity): a stock colour file always wins over it, and so do
+   Schan's own themes (yotsuba_b, photon ...). Comes after the rules above, before the theme.
+   ============================================================ */
+
+:where(div.post) {
+	box-sizing: border-box;
+}
+
+/* ---- OP ---- */
+:where(div.post.op) {
+	display: block;
+	clear: both;
+	margin: 0 0 4px 0;
+	padding: 0;
+	overflow: hidden;
+}
+
+/* ---- replies ---- */
+:where(div.post.reply) {
+	display: table;
+	clear: left;
+	float: none;
+	margin: 0.2em 4px;
+	padding: 0.4em;
+	max-width: 94%;
+	overflow: hidden;
+	background-color: #f0e0d6;
+	border: 1px solid #d9bfb7;
+	border-left: none;
+	border-top: none;
+}
+
+:where(div.post.reply.highlighted) {
+	background: #f0c0b0;
+}
+
+/* ---- intro line ---- */
+:where(div.post p.intro) {
+	margin: 0.3em 0;
+	padding: 0;
+	display: block;
+}
+
+:where(div.post p.intro label) {
+	display: inline;
+	cursor: default;
+}
+
+:where(div.post p.intro input[type="checkbox"]) {
+	margin: 0 3px 0 0;
+	vertical-align: middle;
+}
+
+:where(div.post p.intro span.subject) {
+	font-weight: bold;
+}
+
+:where(div.post p.intro span.name) {
+	font-weight: bold;
+}
+
+:where(div.post p.intro span.trip) {
+	font-weight: normal;
+}
+
+:where(div.post p.intro a.post_no) {
+	text-decoration: none;
+	margin: 0;
+	padding: 0;
+}
+
+:where(div.post p.intro .backlinks) {
+	margin-left: 4px;
+}
+
+/* ---- files ---- */
+:where(div.post div.files) {
+	display: block;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+}
+
+:where(div.post div.files div.file) {
+	display: inline-block;
+	float: left;
+	margin: 0 20px 4px 4px;
+	vertical-align: top;
+	max-width: 100%;
+}
+
+:where(div.post span.fileinfo) {
+	display: block;
+	font-size: 10px;
+	margin: 0 0 2px 0;
+}
+
+:where(div.post img.post-image) {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border: none;
+	margin: 0;
+	padding: 0;
+}
+
+:where(div.post div.files div.file img.thumb) {
+	margin: 0;
+}
+
+/* ---- body ---- */
+:where(div.post div.body) {
+	display: block;
+	margin: 0.8em 1.2em 0.3em 1.2em;
+	padding: 0;
+	overflow: auto;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+}
+
+:where(div.post.reply div.body) {
+	margin: 0.5em 0.3em 0.2em 0.3em;
+}
+
+:where(div.post div.body a) {
+	text-decoration: underline;
+}
+
+:where(div.post div.body a.post_no) {
+	text-decoration: none;
+}
+
+/* post bodies start below the floated thumbnail, */
+:where(div.post.op::after, div.post.reply::after) {
+	content: "";
+	display: block;
+	clear: both;
+}
+
+/* ---- post form (th for the labels) ---- */
+:where(form table th.postblock, form table td.postblock, form table tr th) {
+	text-align: left;
+	padding: 0 5px;
+	vertical-align: middle;
+	white-space: nowrap;
+}
+
+/* ---- ban / pages blocks used by stock colour files ---- */
+:where(div.ban) {
+	max-width: 700px;
+	margin: 20px auto;
+	padding: 0 0 8px 0;
+	border: 1px solid;
+}
+
+:where(div.ban h2) {
+	margin: 0 0 6px 0;
+	padding: 4px;
+	font-size: 12pt;
+	text-align: center;
+}
+
+:where(div.ban p) {
+	margin: 4px 10px;
+}
+
+:where(div.pages) {
+	display: inline-block;
+	padding: 4px 8px;
+	border: 1px solid;
+	border-left: none;
+	border-top: none;
+}
+
+:where(div.pages a.selected) {
+	font-weight: bold;
+	text-decoration: none;
+}
+
+/* ---- narrow screens ---- */
+@media (max-width: 480px) {
+	:where(div.post.reply) {
+		max-width: 100%;
+		margin-left: 0;
+		margin-right: 0;
+	}
+
+	:where(div.post div.files div.file) {
+		float: none;
+		display: block;
+		margin-right: 0;
+	}
+
+	:where(div.post div.body) {
+		margin-left: 6px;
+		margin-right: 6px;
+	}
+}
+
+/* ============================================================
+   More of the stock layout, in the same zero-specificity form: colour files and Schan's
+   own themes still override every rule below.
+   ============================================================ */
+
+/* ---- page ---- */
+:where(body) {
+	font-family: arial, helvetica, sans-serif;
+	font-size: 10pt;
+	margin: 0;
+	padding: 0 8px;
+	line-height: 1.25;
+}
+
+:where(a, a:visited) {
+	text-decoration: none;
+}
+
+:where(a:hover) {
+	text-decoration: underline;
+}
+
+:where(hr) {
+	clear: both;
+	height: 0;
+	border: none;
+	border-top: 1px solid #b7c5d9;
+	margin: 8px 0;
+}
+
+/* ---- board list bar (top left / top right, .boardlist) ---- */
+:where(.boardbar.boardlist, div.boardlist) {
+	font-size: 9pt;
+	line-height: 1.4;
+	padding: 3px 5px;
+	margin: 0;
+	top: 0;
+	left: 0;
+	z-index: 100;
+}
+
+:where(.boardbar.boardlist.boardbar-right) {
+	left: auto;
+}
+
+:where(.boardlist a) {
+	text-decoration: none;
+}
+
+:where(.boardlist a:hover) {
+	text-decoration: underline;
+}
+
+/* ---- banner + board title ---- */
+:where(div.logo) {
+	clear: both;
+	text-align: center;
+	margin: 28px 0 0 0;
+	padding: 0;
+}
+
+/* board header: <header><h1>/b/ - Title</h1><div class="subtitle">…</div></header> */
+:where(header) {
+	display: block;
+	margin: 4px 0 8px 0;
+	text-align: center;
+}
+
+:where(header h1) {
+	font-size: 20pt;
+	font-weight: bold;
+	letter-spacing: -2px;
+	margin: 4px 0 0 0;
+	padding: 0;
+	text-align: center;
+}
+
+:where(header h1) {
+	color: #800000;
+}
+
+:where(header div.subtitle, .boarddesc) {
+	font-family: inherit;
+	font-size: 9pt;
+	font-weight: normal;
+	letter-spacing: normal;
+	word-spacing: normal;
+	text-transform: none;
+	line-height: 1.25;
+	margin: 2px 0 0 0;
+	text-align: center;
+}
+
+:where(div.boardbanner img) {
+	border: 1px solid #000;
+}
+
+:where(.replymode) {
+	text-align: center;
+	font-weight: bold;
+	font-size: 12pt;
+	margin: 6px 0;
+	padding: 2px 0;
+}
+
+:where(a.btnlink) {
+	text-decoration: none;
+}
+
+:where(a.btnlink:hover) {
+	text-decoration: underline;
+}
+
+/* ---- post form: centred table, bold label cells ---- */
+:where(.postarea) {
+	text-align: center;
+	margin: 0 auto;
+}
+
+:where(table.postform) {
+	display: table;
+	margin: 0 auto;
+	border-spacing: 1px;
+	border-collapse: separate;
+	text-align: left;
+}
+
+:where(table.postform th.postblock, table.postform td.postblock, table.postform th) {
+	padding: 3px 6px;
+	font-weight: bold;
+	text-align: left;
+	vertical-align: middle;
+	white-space: nowrap;
+	background: #98e;
+	color: #000;
+}
+
+:where(table.postform td) {
+	padding: 1px 2px;
+	vertical-align: middle;
+}
+
+:where(table.postform input[type="text"], table.postform input[type="password"], table.postform select) {
+	font-size: 10pt;
+	padding: 1px 2px;
+	box-sizing: border-box;
+}
+
+:where(table.postform textarea) {
+	font-size: 10pt;
+	width: 100%;
+	min-width: 280px;
+	box-sizing: border-box;
+	resize: vertical;
+}
+
+:where(table.postform input[type="submit"]) {
+	width: auto;
+	margin-left: 2px;
+}
+
+/* ---- thread + posts ---- */
+:where(div.thread) {
+	clear: both;
+}
+
+:where(div.post.reply div.body, div.post.reply .message) {
+	margin: 0.4em 0.3em 0.2em 0.3em;
+}
+
+:where(div.post p.intro span.name) {
+	color: #117743;
+}
+
+:where(div.post p.intro span.subject) {
+	color: #0f0c5d;
+}
+
+:where(div.post p.intro a.post_no, div.post p.intro a.post_no:visited) {
+	color: inherit;
+}
+
+:where(div.post p.intro a.post_no + a.post_no) {
+	margin-left: 0;
+}
+
+:where(div.post span.fileinfo, .filesize) {
+	font-size: 10px;
+}
+
+:where(div.post span.fileinfo a, .filesize a) {
+	text-decoration: underline;
+}
+
+:where(.omittedposts) {
+	display: block;
+	margin: 4px 0 2px 0;
+	font-size: 9pt;
+	color: #707070;
+}
+
+:where(.threadtoggle) {
+	font-size: 9pt;
+}
+
+:where(.threadtoggle a) {
+	text-decoration: none;
+}
+
+:where(.reflink a) {
+	text-decoration: none;
+}
+
+:where(.reflink .quotebtn, .backlinks a) {
+	font-size: 9pt;
+}
+
+:where(span.quote, .greentext) {
+	color: #789922;
+}
+
+:where(.orangetext) {
+	color: #e08000;
+}
+
+:where(.bluetext) {
+	color: #0088cc;
+}
+
+/* ---- expanded media sits on its own line under the file info, ---- */
+:where(div.post .extramedia) {
+	clear: both;
+	display: block;
+}
+
+:where(div.post .extrafile .thumb, div.post .extrafile img.post-image) {
+	float: none;
+	margin: 2px 0 0 0;
+}
+
+:where(div.post div.file div[id^="file"].thumb) {
+	float: none;
+	margin: 2px 0 0 0;
+}
+
+:where(div.post video) {
+	max-width: 100%;
+	height: auto;
+}
+
+/* ---- page numbers ---- */
+:where(div.pages) {
+	margin: 6px 0;
+	font-size: 10pt;
+}
+
+:where(div.pages a) {
+	margin: 0 1px;
+}
+
+/* ---- footer ---- */
+:where(.footer) {
+	clear: both;
+	text-align: center;
+	font-size: 9pt;
+	margin: 24px 0 12px 0;
+	padding: 0 0 6px 0;
+}
+
+/* ---- hover preview boxes match a reply ---- */
+:where(.hoverpost, .schan-pv) {
+	font-size: 10pt;
+}
+
+/* ============================================================
+   post behaviour (js/schan.js): post menu, hidden posts, time, nav links
+   ============================================================ */
+
+:where(a.post-btn, a.post-btn:visited) {
+	display: inline-block;
+	width: 1em;
+	text-align: center;
+	font-size: 0.8em;
+	line-height: 1;
+	text-decoration: none;
+	opacity: 0.6;
+	transition: transform 0.1s;
+	cursor: pointer;
+}
+
+:where(a.post-btn:hover) {
+	opacity: 1;
+	text-decoration: none;
+}
+
+.schan-post-menu {
+	position: fixed;
+	z-index: 100001;
+	margin: 0;
+	padding: 2px 0;
+	list-style: none;
+	min-width: 120px;
+	font-size: 10pt;
+	border: 1px solid rgba(128, 128, 128, .8);
+	box-shadow: 2px 2px 6px rgba(0, 0, 0, .35);
+}
+
+.schan-post-menu li {
+	margin: 0;
+	padding: 0;
+}
+
+.schan-post-menu li a {
+	display: block;
+	padding: 3px 12px;
+	color: inherit;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.schan-post-menu li a:hover {
+	background: rgba(128, 128, 128, .25);
+}
+
+/* hidden post: only the intro line stays */
+.schan-post-hidden .files,
+.schan-post-hidden .message,
+.schan-post-hidden .body,
+.schan-post-hidden .extramedia,
+.schan-post-hidden .omittedposts,
+.schan-post-hidden > br {
+	display: none !important;
+}
+
+.schan-post-hidden p.intro::after {
+	content: " (post hidden)";
+	font-size: 0.85em;
+	opacity: 0.6;
+}
+
+:where(time) {
+	white-space: nowrap;
+}
+
+:where(.schan-nav) {
+	clear: both;
+	margin: 6px 0;
+	font-size: 10pt;
+}
+
+:where(.schan-nav a) {
+	text-decoration: underline;
+}
+
+:where(.schan-nav .schan-auto) {
+	margin-left: 6px;
+	cursor: pointer;
+}
+
+:where(.boardlist-bottom) {
+	clear: both;
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	margin: 12px 0 0 0;
+	padding: 3px 5px;
+	font-size: 9pt;
+}
+
+:where(.boardlist-bottom .boardlinks) {
+	position: static;
+}
+
+/* page links: Previous [0] [1] Next */
+div.pagenav {
+	display: block;
+	border: 0;
+	background: none;
+	padding: 0;
+	margin: 10px 0;
+	text-align: left;
+}
+
+div.pagenav .pagelink-cell {
+	opacity: 0.6;
+}
+
+div.pagenav .pagelink-cell + .pagelink-cell,
+div.pagenav a + a,
+div.pagenav .pagelink-cell + a,
+div.pagenav a + .pagelink-cell {
+	margin-left: 6px;
+}
+
+
+/* ============================================================
+   Post form controls (Submit, Thread options, oekaki buttons, overboard Board select)
+   Same zero-specificity base for all of them, a theme restyles them from here
+   ============================================================ */
+:where(table.postform input[type="submit"],
+       table.postform input[type="button"],
+       table.postform button,
+       .threadoptbtn) {
+	font: inherit;
+	font-size: 10pt;
+	line-height: normal;
+	letter-spacing: normal;
+	text-transform: none;
+	padding: 1px 8px;
+	margin: 0 0 0 2px;
+	cursor: pointer;
+	vertical-align: middle;
+}
+
+:where(table.postform select, #overboardBoard) {
+	font: inherit;
+	font-size: 10pt;
+	max-width: 100%;
+}
+
+:where(.threadoptions summary) {
+	cursor: pointer;
+	margin: 4px 0;
+}
+
+:where(.threadoptions .xtra-panel) {
+	margin: 0 0 8px 12px;
+}
+
+:where(.threadoptions .xtra-panel-inline) {
+	display: inline-block;
+	margin: 0 14px 8px 12px;
+}
+
+:where(.threadoptions .xtra-panel-body) {
+	margin-top: 4px;
+}
+
+:where(.countryflagpick) {
+	margin: 6px 0 4px 0;
+}
+
+:where(.countryflagpick .countryflagtitle) {
+	font-weight: bold;
+	margin-bottom: 3px;
+}
+
+
+/* ============================================================
+   Board bar, SCHAN_BOARDBARSTYLE = 'bar'
+   One full-width div.boardlist like vichan's (span.sub per [ group ], right group floated right).
+   Zero specificity: vichan's own rules for div.boardlist / .boardlist a / .boardlist .sub, and the
+   theme's colours, override anything here.
+   ============================================================ */
+:where(div.boardlist.boardlist-bar) {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 100;
+	display: flow-root;
+	padding: 1px 5px;
+	font-size: 9pt;
+	line-height: 1.25;
+	text-align: left;
+	background: rgba(128, 128, 128, 0.15);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+:where(.boardlist-bar .boardlinks) {
+	position: static;
+}
+
+:where(.boardlist-bar .sub) {
+	display: inline;
+	margin-right: 4px;
+}
+
+:where(.boardlist-bar .boardlist-right) {
+	float: right;
+	margin-left: 12px;
+}
+
+:where(.boardlist-bar .boardlist-right .sub) {
+	margin-right: 0;
+}
+
+@media (max-width: 480px) {
+	/* narrow screens: let the bar take its own height instead of overlapping the page */
+	:where(div.boardlist.boardlist-bar) {
+		position: relative;
+		left: auto;
+		right: auto;
+		margin: 0 -4px 4px;
+	}
+}
+
+
+/* ============================================================
+   [koa]...[/koa] and the kaomoji picker: always shown in Saitamaar, whatever theme is on.
+   Own family name so it never clashes with a theme that declares 'Saitamaar' itself.
+   url is relative to this file: css/fonts/saitamaar.ttf
+   ============================================================ */
+@font-face {
+	font-family: 'SaitamaarKoa';
+	src: url('fonts/saitamaar.ttf') format('truetype');
+	font-weight: normal;
+	font-style: normal;
+	font-display: block;
+}
+
+.koa {
+	font-family: 'SaitamaarKoa', 'Saitamaar', 'MS PGothic', 'Hiragino Kaku Gothic Pro', 'Yu Gothic', sans-serif;
+	font-weight: normal;
+	letter-spacing: normal;
+}
+/* ---------- Home page editor (mod panel) ----------
+ * Layout only, no colours: borders follow currentColor so every style (css/<name>.css) still themes it.
+ * :where() keeps these at zero specificity, a style can override any of them. */
+:where(.homelabel) {
+	white-space: nowrap;
+	padding-right: 12px;
+	vertical-align: top;
+}
+
+:where(.homenum) {
+	width: 90px;
+}
+
+:where(.homecode) {
+	width: 100%;
+	box-sizing: border-box;
+	font-family: monospace;
+	font-size: 12px;
+}
+
+:where(.homepreview) {
+	max-width: 160px;
+	max-height: 90px;
+}
+
+:where(details.homeblock) {
+	margin: 6px 0;
+	padding: 4px 8px;
+	border: 1px solid;
+}
+
+:where(details.homeblock > summary) {
+	cursor: pointer;
+}
+
+:where(form.homeinline) {
+	display: inline;
+}
+
+:where(h4.homezone) {
+	margin: 10px 0 2px;
+}
+
+:where(iframe.homeframe) {
+	width: 100%;
+	height: 640px;
+	border: 1px solid;
+	background: #fff;
+}

@@ -1,0 +1,10 @@
+# the small site images (spoiler, pending, deleted, sticky, lock, play button) are never cached,
+# so a replaced image shows on the next page load
+<IfModule mod_expires.c>
+ExpiresActive Off
+</IfModule>
+<IfModule mod_headers.c>
+Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
+Header set Pragma "no-cache"
+Header set Expires "0"
+</IfModule>

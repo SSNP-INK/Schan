@@ -1,0 +1,10 @@
+<!-- @@ overboardBoardRowHTML_js -->
+(function(){
+	var s=document.getElementById('overboardBoard');
+	if(!s){return;}
+	try{
+		var v=localStorage.getItem('schan_overboard_board');
+		if(v){for(var i=0;i<s.options.length;i++){if(s.options[i].value===v){s.value=v;}}}
+	}catch(e){}
+	s.addEventListener('change',function(){try{localStorage.setItem('schan_overboard_board',s.value);}catch(e){}});
+})();

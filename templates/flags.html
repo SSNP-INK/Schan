@@ -1,0 +1,44 @@
+<!-- @@ threadStatsJS -->
+<script type="text/javascript">
+(function(){
+function start(){
+	var els=document.querySelectorAll('.threadstats');
+	if(!els.length||!window.XMLHttpRequest){return;}
+	var root=(typeof schanRoot==='string')?schanRoot:'';
+	var vid='';
+	try{vid=localStorage.getItem('schan_vid')||'';if(!vid){vid=Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,10);localStorage.setItem('schan_vid',vid);}}catch(e){vid=Math.random().toString(36).slice(2,14);}
+	function setv(el,c,v){var s=el.querySelector('.'+c);if(s&&typeof v!=='undefined'){s.textContent=v;}}
+	function fetchStats(board,ids,beat,cb){
+		var x=new XMLHttpRequest();
+		x.open('GET',root+'/imgboard.php?watching='+ids.join(',')+'&board='+encodeURIComponent(board)+(beat?'&beat='+encodeURIComponent(vid):'')+'&_='+Date.now(),true);
+		x.onreadystatechange=function(){if(x.readyState!==4){return;}var r=null;try{r=JSON.parse(x.responseText);}catch(e){}cb(r);};
+		x.send();
+	}
+	function run(){
+		var live=[],byBoard={},i,el,b;
+		els=document.querySelectorAll('.threadstats');
+		for(i=0;i<els.length;i++){
+			el=els[i];
+			if(el.getAttribute('data-live')==='1'){live.push(el);}
+			else{b=el.getAttribute('data-board');(byBoard[b]=byBoard[b]||[]).push(el);}
+		}
+		live.forEach(function(el){
+			fetchStats(el.getAttribute('data-board'),[el.getAttribute('data-thread')],true,function(r){
+				var d=r&&r[el.getAttribute('data-thread')];
+				if(d){setv(el,'ts-w',d.watching);setv(el,'ts-a',d.attachments);setv(el,'ts-r',d.replies);}
+			});
+		});
+		Object.keys(byBoard).forEach(function(board){
+			var list=byBoard[board],ids=list.map(function(e){return e.getAttribute('data-thread');});
+			fetchStats(board,ids,false,function(r){
+				if(!r){return;}
+				list.forEach(function(e){var d=r[e.getAttribute('data-thread')];if(d){setv(e,'ts-w',d.watching);setv(e,'ts-a',d.attachments);setv(e,'ts-r',d.replies);}});
+			});
+		});
+	}
+	run();
+	setInterval(run,20000);
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}
+})();
+</script>
