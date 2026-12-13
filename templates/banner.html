@@ -1,0 +1,21 @@
+<!-- @@ bannerHTML -->
+<div class="boardbanner" style="text-align:center;margin:8px 0;">
+<a href="#" id="{{id}}link" style="display:inline-block;cursor:pointer;"><img id="{{id}}" src="" width="300" height="100" alt="Banner" style="border:0;max-width:100%;height:auto;display:block;"></a>
+<script type="text/javascript">
+(function () {
+	var banners = {{json}}, cur = -1;
+	var img = document.getElementById("{{id}}");
+	function show() {
+		var i;
+		do { i = Math.floor(Math.random() * banners.length); } while (i === cur && banners.length > 1);
+		cur = i;
+		img.src = banners[i];
+	}
+	document.getElementById("{{id}}link").addEventListener("click", function (e) {
+		e.preventDefault();
+		show();
+	});
+	show();
+})();
+</script>
+</div>

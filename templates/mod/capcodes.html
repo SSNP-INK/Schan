@@ -1,0 +1,25 @@
+<!-- @@ capcode_select -->
+&nbsp;&nbsp;<label style="white-space:nowrap;">{{txt_capcode}}&nbsp;<select name="capcode">{{options}}</select></label>
+<!-- @@ capcode_form -->
+	<form id="schan" name="schan" method="post" action="?capcodes">
+	<input type="hidden" name="capcode_action" value="save">
+	<input type="hidden" name="capcode_id" value="{{id}}">
+	<fieldset>
+	<legend>{{txt_header}}</legend>
+	<table border="0">
+	<tr><td><label for="capcode_name">{{txt_name}}</label></td><td><input type="text" name="capcode_name" id="capcode_name" maxlength="30" value="{{v_name}}"></td></tr>
+	<tr><td><label for="capcode_color">{{txt_color}}</label></td><td><input type="color" value="{{v_color_picker}}" onchange="this.form.capcode_color.value=this.value;"> <input type="text" name="capcode_color" id="capcode_color" size="12" maxlength="20" value="{{v_color}}" oninput="if(/^#[0-9a-fA-F]{6}$/.test(this.value)){this.previousElementSibling.value=this.value;}"> <small>{{txt_color_hint}}</small></td></tr>
+	<tr><td>{{txt_roles}}</td><td>{{role_boxes}}</td></tr>
+	<tr><td>&nbsp;</td><td><input type="submit" value="{{txt_submit}}" class="managebutton"></td></tr>
+	</table>
+	</fieldset>
+	</form><br>
+<!-- @@ capcode_role_box -->
+<label style="white-space:nowrap;margin-right:10px;"><input type="checkbox" name="capcode_roles[]" value="{{role}}"{{checked}}> {{label}}</label>
+<!-- @@ capcode_table -->
+	<table border="1">
+	<tr><th>{{txt_capcode}}</th><th>{{txt_color}}</th><th>{{txt_roles}}</th><th>&nbsp;</th></tr>
+{{rows}}
+	</table>
+<!-- @@ capcode_row -->
+	<tr><td>{{preview}}</td><td>{{color}}</td><td>{{roles}}</td><td><a href="?capcodes={{id}}">{{txt_edit}}</a> <form method="post" action="?capcodes" style="display:inline;" onsubmit="return confirm({{txt_confirm}});"><input type="hidden" name="capcode_action" value="delete"><input type="hidden" name="capcode_id" value="{{id}}"><input type="submit" value="{{txt_delete}}" style="background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;"></form></td></tr>

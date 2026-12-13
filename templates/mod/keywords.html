@@ -1,0 +1,16 @@
+<!-- @@ manageEditKeyword -->
+	</select></td></tr>
+	<tr id="kw-ban-row"><td><label for="bantime">{{txt_time}}</label></td><td><input type="text" name="bantime" id="bantime" value="{{v_time}}" size="14" placeholder="1h, 2d, 1w..."> <small>(e.g. 30m, 1h, 2d, 1w, 1mo - a plain number means hours. Leave empty for a permanent ban.)</small></td></tr>
+	<tr id="kw-filter-row"><td><label for="replacement">{{txt_replace}}</label></td><td><input type="text" name="replacement" id="replacement" value="{{v_replace}}" maxlength="240" size="40"> <small>(the word that replaces it in posts; leave empty to remove the word)</small></td></tr>
+	{{regexp_hidden}}
+	<tr><td>&nbsp;</td><td><input type="submit" value="{{txt_submit}}" class="managebutton"></td></tr>
+	</table>
+	</fieldset>
+	</form><br>
+<!-- @@ manageEditKeyword_return -->
+	<form id="schan" name="schan" method="post" action="?keywords={{id}}">
+	<fieldset>
+	<legend>{{txt_keywords}}</legend>
+	<table border="0">
+	<tr><td><label for="keyword">{{txt_keyword}}</label></td><td><input type="text" name="text" id="text" value="{{v_text}}" size="60"> <small>(a word or a whole phrase / sentence)</small></td></tr>
+	<tr><td><label for="action">{{txt_action}}</label></td><td><select name="action">
